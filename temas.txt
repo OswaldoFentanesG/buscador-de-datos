@@ -1,0 +1,216 @@
+#Población y migración
+population|Población total|habitantes gente personas demografia cuanta gente vive
+population-growth-rates|Crecimiento de la población|crecimiento poblacional demografico
+population-density|Densidad de población|habitantes por kilometro
+median-age|Edad mediana de la población|edad media promedio envejecimiento
+number-of-births-per-year|Nacimientos por año|nacidos bebes
+number-of-deaths-per-year|Muertes por año|defunciones fallecidos muertos
+crude-birth-rate|Tasa de natalidad|nacimientos
+crude-death-rate|Tasa de mortalidad|muertes defunciones
+children-per-woman-un|Hijos por mujer, tasa de fecundidad|fertilidad fecundidad natalidad
+period-average-age-of-mothers|Edad media de las madres al tener hijos|maternidad madre
+migrant-stock-share|Personas inmigrantes, porcentaje de la población|migracion inmigracion extranjeros
+migrant-stock-total|Número de inmigrantes|migracion inmigracion extranjeros migrantes
+refugee-population-by-country-or-territory-of-asylum|Personas refugiadas por país de acogida|refugiados asilo
+refugee-population-by-country-or-territory-of-origin|Personas refugiadas por país de origen|refugiados asilo
+share-of-population-urban|Población urbana|ciudades urbanizacion
+share-of-urban-population-living-in-slums|Población urbana en asentamientos precarios|barrios marginales favelas slums vivienda
+age-dependency-ratio-of-working-age-population|Tasa de dependencia|dependencia edad laboral
+one-person-households|Hogares de una sola persona|vivir solo hogares unipersonales
+marriage-rate-per-1000-inhabitants|Tasa de matrimonios|bodas casamientos nupcialidad
+divorces-per-1000-people|Tasa de divorcios|divorcio separaciones
+share-of-births-outside-marriage|Nacimientos fuera del matrimonio|hijos sin casarse
+#Salud
+life-expectancy|Esperanza de vida|vida longevidad cuantos años viven
+womens-life-expectancy-at-birth|Esperanza de vida de las mujeres|vida longevidad mujer
+child-mortality|Mortalidad de menores de 5 años|mortalidad infantil niños muertes
+infant-mortality|Mortalidad infantil, primer año de vida|bebes mortalidad niños
+maternal-mortality|Mortalidad materna|muertes embarazo parto madres
+number-of-maternal-deaths|Número de muertes maternas|embarazo parto
+births-attended-by-health-staff-sdgs|Partos atendidos por personal sanitario|parto nacimientos
+death-rate-from-suicides-gho|Tasa de suicidio, ajustada por edad|suicidios salud mental
+share-of-adults-who-smoke|Personas de 15 años o más que consumen tabaco|tabaco tabaquismo cigarro fumadores
+total-alcohol-consumption-per-capita-litres-of-pure-alcohol|Consumo de alcohol por persona|bebidas alcoholicas cerveza
+share-of-adults-defined-as-obese|Adultos con obesidad|obesidad obesos peso
+share-of-adults-who-are-overweight|Adultos con sobrepeso u obesidad|obesidad sobrepeso peso
+diabetes-prevalence|Diabetes en adultos|diabeticos azucar enfermedad
+share-of-the-population-infected-with-hiv|Personas de 15 a 49 años con VIH|sida vih enfermedad
+death-rate-from-hivaids-who|Tasa de muerte por VIH/sida|sida vih
+incidence-of-tuberculosis-sdgs|Casos nuevos de tuberculosis|tuberculosis enfermedad
+incidence-of-malaria|Casos nuevos de malaria|paludismo malaria enfermedad
+cancer-death-rate-crude-vs-age-standardized-who-mdb|Tasa de muerte por cáncer, ajustada por edad|cancer tumores enfermedad
+death-rate-from-cardiovascular-disease-age-standardized-ghe|Tasa de muerte por enfermedades del corazón, ajustada por edad|corazon cardiovascular infartos
+outdoor-air-pollution-exposure|Exposición a contaminación del aire PM2.5|contaminacion aire smog particulas calidad del aire
+mortality-rate-attributable-to-wash|Tasa de muerte por agua insegura|agua contaminada
+death-rates-from-drug-use-disorders-who|Tasa de muerte por trastornos por drogas|drogas adicciones sobredosis
+physicians-per-1000-people|Médicos por cada 1,000 personas|doctores medicos salud
+nurses-and-midwives-per-1000-people|Personal de enfermería por cada 1,000 personas|enfermeras enfermeros salud
+hospital-beds-per-1000-people|Camas de hospital por cada 1,000 personas|hospitales salud
+total-healthcare-expenditure-gdp|Gasto total en salud como parte del PIB|gasto salud sanidad
+annual-healthcare-expenditure-per-capita|Gasto en salud por persona|gasto salud sanidad
+public-health-expenditure-share-gdp|Gasto público en salud|gasto salud sanidad gobierno
+share-of-children-vaccinated-against-measles|Niños vacunados contra el sarampión|vacunas vacunacion sarampion
+polio-vaccine-coverage-of-one-year-olds|Niños vacunados contra la polio|vacunas vacunacion polio
+covid?interval=cum&metric=deaths&relative=absolute|Muertes acumuladas confirmadas por COVID-19|coronavirus covid pandemia
+covid?interval=cum&metric=cases&relative=absolute|Casos acumulados confirmados de COVID-19|coronavirus covid pandemia contagios
+number-of-deaths-from-suicide-ghe|Número de suicidios|suicidio salud mental
+adolescent-fertility-15-19|Fecundidad adolescente, 15 a 19 años|embarazo adolescente madres adolescentes
+contraceptive-prevalence-any-methods-of-women-ages-15-49|Uso de anticonceptivos|anticoncepcion planificacion familiar
+#Alimentación
+prevalence-of-undernourishment|Personas subalimentadas|hambre desnutricion subalimentacion
+share-of-children-younger-than-5-who-suffer-from-stunting|Niños con retraso en el crecimiento|desnutricion infantil hambre
+share-of-population-with-moderate-or-severe-food-insecurity|Inseguridad alimentaria moderada o grave|hambre alimentacion
+share-healthy-diet-unaffordable|Personas que no pueden pagar una dieta saludable|alimentacion comida hambre
+prevalence-of-anemia-in-children|Niños con anemia|anemia hierro
+daily-per-capita-caloric-supply|Calorías disponibles por persona al día|calorias comida alimentacion
+average-height-of-men|Estatura promedio de los hombres, por año de nacimiento|altura estatura hombres
+average-height-of-women|Estatura promedio de las mujeres, por año de nacimiento|altura estatura mujeres
+#Economía
+gdp-worldbank-constant-usd|PIB total, dólares constantes|pib producto interno bruto economia tamaño de la economia
+gdp-worldbank|PIB total en paridad de poder adquisitivo|pib producto interno bruto economia ppa
+gdp-per-capita-worldbank|PIB por persona en paridad de poder adquisitivo|pib percapita ingreso riqueza economia ppa
+gdp-per-capita-worldbank-constant-usd|PIB por persona, dólares constantes|pib percapita ingreso riqueza
+gross-national-income-per-capita-worldbank|Ingreso nacional bruto por persona en paridad de poder adquisitivo|ingreso inb
+real-gdp-growth|Crecimiento del PIB|crecimiento economico economia pib recesion
+inflation-of-consumer-prices|Inflación|precios ipc costo de vida carestia
+#Trabajo e ingresos
+unemployment-rate|Tasa de desempleo|paro desocupacion trabajo empleo desempleados
+unemployment-rate-women|Desempleo de mujeres|paro mujeres trabajo
+unemployment-rate-for-young-people|Desempleo juvenil|jovenes paro trabajo
+employment-to-population-ratio|Tasa de empleo|trabajo ocupacion
+female-labor-force-participation-rates|Mujeres en la fuerza laboral|participacion laboral mujeres trabajo
+share-in-informal-employment|Empleo informal|informalidad trabajo informal
+annual-working-hours-per-worker|Horas trabajadas al año por persona|jornada laboral trabajo horas
+labor-productivity-per-hour-pennworldtable|Productividad por hora trabajada|productividad laboral trabajo
+labor-share-of-gdp|Parte del PIB que va a los salarios|salarios sueldos
+share-of-population-in-extreme-poverty|Personas en pobreza extrema|pobreza pobres
+economic-inequality-gini-index|Desigualdad de ingresos, índice de Gini|gini desigualdad ingresos
+multidimensional-poverty-index-mpi|Pobreza multidimensional|pobreza pobres
+children-aged-5-17-engaged-in-labor|Trabajo infantil|niños trabajando explotacion
+average-hourly-earnings|Salario promedio por hora|sueldo ganar gana salarios pago
+youth-not-in-education-employment-training|Jóvenes que no estudian ni trabajan|ninis juventud
+#Gobierno, comercio y turismo
+tax-revenues-as-a-share-of-gdp-unu-wider|Recaudación de impuestos|impuestos tributos fiscal
+historical-gov-spending-gdp|Gasto del gobierno|gasto publico gobierno presupuesto
+gross-public-sector-debt-as-a-proportion-of-gdp|Deuda pública|deuda gobierno endeudamiento
+trade-as-share-of-gdp|Comercio exterior como parte del PIB|comercio apertura exportaciones importaciones
+value-of-exported-goods-and-services|Exportaciones|exportacion comercio exterior ventas
+value-of-imported-goods-and-services|Importaciones|importacion comercio exterior compras
+foreign-direct-investment-net-inflows-as-share-of-gdp|Inversión extranjera directa|inversion extranjera
+remittances?metric=share_of_gdp|Remesas recibidas|remesas envios migrantes
+international-tourist-trips|Llegadas de turistas extranjeros|turismo turistas viajes
+tourism-gdp-proportion-of-total-gdp|Aporte del turismo al PIB|turismo economia
+agriculture-share-gdp|Agricultura como parte del PIB|agricultura campo
+manufacturing-value-added-to-gdp|Manufactura como parte del PIB|industria manufactura fabricas
+share-of-employment-in-agriculture|Empleo en agricultura|agricultura campo trabajo
+food-expenditure-per-person-per-year|Gasto en comida por persona|alimentacion comida
+share-of-consumer-expenditure-spent-on-food|Parte del gasto del hogar que va a comida|alimentacion comida hogar
+external-debt-as-a-share-of-gni|Deuda externa|deuda endeudamiento
+total-market-capitalization-listed-domestic-companies-share-gdp|Valor de las empresas en bolsa como parte del PIB|bolsa acciones mercado
+international-tourist-departures|Salidas de turistas al extranjero|turismo viajes
+#Bienestar y educación
+human-development-index|Índice de Desarrollo Humano|idh desarrollo humano
+happiness-cantril-ladder|Satisfacción con la vida|felicidad feliz bienestar
+cross-country-literacy-rates|Alfabetización|analfabetismo leer escribir alfabetismo educacion
+mean-years-of-schooling-long-run|Años promedio de escolaridad|educacion escuela estudios escolaridad
+total-government-expenditure-on-education-gdp|Gasto público en educación|educacion escuela gasto
+gross-enrollment-ratio-in-tertiary-education|Matrícula bruta en educación superior|universidad universitarios estudiantes educacion
+share-of-students-at-end-of-primary-education-achieving-minimum-reading-proficiency|Niños que terminan primaria leyendo bien|lectura primaria educacion
+#Ciencia y tecnología
+research-spending-gdp|Gasto en investigación y desarrollo|ciencia innovacion tecnologia investigacion
+researchers-in-rd-per-million-people|Personas investigadoras por millón|cientificos ciencia investigadores
+scientific-publications-per-million|Artículos científicos por millón de personas|ciencia publicaciones
+patent-applications-per-million|Solicitudes de patentes por millón de personas|patentes innovacion inventos
+share-of-individuals-using-the-internet|Personas que usan internet|internet conectividad usuarios
+number-of-internet-users|Número de usuarios de internet|internet conectividad
+mobile-cellular-subscriptions-per-100-people|Líneas de celular por cada 100 personas|celulares telefonos moviles
+air-passengers-carried|Pasajeros de avión|aviones vuelos aerolineas viajes
+registered-vehicles-per-1000-people|Vehículos registrados por cada 1,000 personas|autos coches carros
+#Seguridad y defensa
+homicide-rate-unodc|Tasa de homicidios|asesinatos violencia crimen inseguridad delincuencia
+homicides-unodc|Número de homicidios|asesinatos violencia crimen inseguridad delincuencia
+homicide-rates-from-firearms|Tasa de homicidios con armas de fuego|armas asesinatos violencia
+terrorism-deaths|Muertes por terrorismo|atentados terrorismo
+deaths-in-armed-conflicts-by-country|Muertes en conflictos armados|guerra guerras conflictos
+military-spending-as-a-share-of-gdp-sipri|Gasto militar como parte del PIB|ejercito armas defensa
+military-spending-sipri|Gasto militar total|ejercito armas defensa
+armed-forces-personnel|Personal de las fuerzas armadas|ejercito soldados militares
+death-rate-road-traffic-injuries|Tasa de muerte por accidentes de tránsito|trafico choques carretera vial
+earthquake-deaths|Muertes por terremotos|sismos temblores terremoto desastres
+#Democracia, derechos y religión
+electoral-democracy-index|Índice de democracia electoral|democracia elecciones politica
+liberal-democracy-index|Índice de democracia liberal|democracia politica
+human-rights-index-vdem|Índice de derechos humanos|derechos humanos libertades
+freedom-of-expression-index|Índice de libertad de expresión|libertad prensa expresion
+political-corruption-index|Índice de corrupción política|corrupcion sobornos
+share-of-women-in-parliament|Mujeres en el parlamento|mujeres politica congreso diputadas genero
+press-freedom-index-rsf|Índice de libertad de prensa|periodistas prensa medios
+religious-composition?indicator=share&religion=christians|Población cristiana|religion catolicos cristianismo
+religious-composition?indicator=share&religion=muslims|Población musulmana|religion islam
+religious-composition?indicator=share&religion=religiously_unaffiliated|Población sin religión|ateos religion
+#Clima y medio ambiente
+annual-co2-emissions-per-country|Emisiones de CO₂|co2 dioxido de carbono contaminacion cambio climatico calentamiento
+co-emissions-per-capita|Emisiones de CO₂ por persona|co2 dioxido de carbono contaminacion percapita cambio climatico
+cumulative-co-emissions|Emisiones acumuladas de CO₂|co2 historicas cambio climatico
+annual-share-of-co2-emissions|Parte de las emisiones mundiales de CO₂|co2 cambio climatico
+total-ghg-emissions|Emisiones de gases de efecto invernadero|gases invernadero cambio climatico calentamiento
+per-capita-ghg-emissions|Gases de efecto invernadero por persona|gases invernadero cambio climatico
+methane-emissions|Emisiones de metano|metano cambio climatico
+annual-temperature-anomalies|Anomalía de temperatura anual|temperatura cambio climatico calentamiento global clima
+average-precipitation-per-year|Lluvia anual|precipitacion lluvias clima
+forest-area-as-share-of-land-area|Superficie cubierta de bosque|bosques selva arboles
+forest-area-km|Área de bosque|bosques selva arboles
+annual-deforestation|Deforestación anual|tala bosques selva
+annual-area-burnt-by-wildfires|Superficie quemada por incendios forestales|incendios fuego
+terrestrial-protected-areas|Áreas naturales protegidas|naturaleza parques conservacion
+red-list-index|Índice de la Lista Roja de especies|especies extincion biodiversidad animales
+plastic-waste-per-capita|Residuos plásticos por persona|plastico basura residuos
+per-capita-ocean-plastic-waste|Plástico vertido al mar por persona|plastico oceano basura mar
+renewable-water-resources-per-capita|Agua dulce renovable por persona|agua recursos hidricos
+annual-freshwater-withdrawals|Extracción anual de agua dulce|agua consumo de agua
+water-withdrawals-per-capita|Extracción de agua por persona|agua consumo de agua
+drinking-water?metric=share_of_population&residence=total&service_level=at_least_basic|Acceso básico a agua potable|agua potable acceso
+share-without-improved-sanitation|Personas sin saneamiento mejorado|saneamiento drenaje baños
+#Energía y minería
+share-of-the-population-with-access-to-electricity|Acceso a electricidad|luz energia electrica
+per-capita-electricity-generation|Electricidad generada por persona|luz energia electrica
+electricity-generation|Generación de electricidad|luz energia electrica
+share-electricity-renewables|Electricidad de fuentes renovables|energia renovable limpia solar eolica
+share-electricity-solar|Electricidad solar|energia solar paneles renovable
+share-electricity-wind|Electricidad eólica|energia eolica viento renovable
+share-electricity-nuclear|Electricidad nuclear|energia nuclear
+share-electricity-fossil-fuels|Electricidad de combustibles fósiles|carbon gas petroleo energia
+per-capita-energy-use|Consumo de energía por persona|energia consumo
+primary-energy-cons|Consumo total de energía|energia consumo
+installed-solar-pv-capacity|Capacidad solar instalada|energia solar paneles
+cumulative-installed-wind-energy-capacity-gigawatts|Capacidad eólica instalada|energia eolica viento
+oil-production-by-country|Producción de petróleo|petroleo crudo
+gas-production-by-country|Producción de gas natural|gas natural
+coal-production-by-country|Producción de carbón|carbon mineria
+electric-car-sales-share|Ventas de autos eléctricos|coches carros electricos vehiculos
+minerals?measure=absolute&metric=production&mineral=gold&type=mine|Producción de oro|mineria oro minas
+minerals?measure=absolute&metric=production&mineral=silver&type=mine|Producción de plata|mineria plata minas
+minerals?measure=absolute&metric=production&mineral=copper&type=mine|Producción de cobre|mineria cobre minas
+minerals?measure=absolute&metric=production&mineral=lithium&type=mine|Producción de litio|mineria litio minas baterias
+#Agricultura y producción
+agricultural-land|Tierra agrícola|agricultura campo cultivo
+share-of-land-area-used-for-agriculture|Territorio usado para agricultura|agricultura campo cultivo
+cereal-yield|Rendimiento de los cereales|cosecha agricultura granos
+cereal-production|Producción de cereales|cosecha agricultura granos
+maize-production|Producción de maíz|maiz cosecha agricultura
+wheat-production|Producción de trigo|trigo cosecha agricultura
+rice-production|Producción de arroz|arroz cosecha agricultura
+coffee-bean-production|Producción de café|cafe cosecha agricultura
+avocado-production|Producción de aguacate|aguacate palta cosecha agricultura
+meat-production-tonnes|Producción de carne|carne ganaderia
+meat-supply-per-person|Carne disponible por persona|carne alimentacion
+fish-and-seafood-consumption-per-capita|Pescado y mariscos disponibles por persona|pescado mariscos alimentacion
+fish-seafood-production|Producción pesquera|pescado mariscos pesca
+milk-production-tonnes|Producción de leche|leche ganaderia lacteos
+soybean-production|Producción de soya|soja soya cosecha
+cocoa-bean-production|Producción de cacao|cacao chocolate cosecha
+global-food?item=bananas&metric=production&per_capita=false&unit=tonnes|Producción de plátano y banana|banano platano cosecha
+global-food?item=sugar_crops&metric=production&per_capita=false&unit=tonnes|Producción de cultivos de azúcar|caña azucar cosecha
+fertilizer-use-per-hectare-of-cropland|Fertilizante por hectárea|fertilizantes agricultura
+pesticide-use-tonnes|Uso de pesticidas|plaguicidas agricultura
+yearly-number-of-objects-launched-into-outer-space|Objetos lanzados al espacio al año|satelites cohetes espacio

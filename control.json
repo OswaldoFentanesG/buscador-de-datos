@@ -1,0 +1,814 @@
+{
+ "population": [
+  "people",
+  "population_historical"
+ ],
+ "population-growth-rates": [
+  "%",
+  "growth_rate__sex_all__age_all__variant_estimates"
+ ],
+ "population-density": [
+  "people per km²",
+  "population_density"
+ ],
+ "median-age": [
+  "years",
+  "median_age__sex_all__age_all__variant_estimates"
+ ],
+ "number-of-births-per-year": [
+  "births",
+  "births__sex_all__age_all__variant_estimates"
+ ],
+ "number-of-deaths-per-year": [
+  "deaths",
+  "deaths__sex_all__age_all__variant_estimates"
+ ],
+ "crude-birth-rate": [
+  "births per 1,000 people",
+  "birth_rate__sex_all__age_all__variant_estimates"
+ ],
+ "crude-death-rate": [
+  "deaths per 1,000 people",
+  "death_rate__sex_all__age_all__variant_estimates"
+ ],
+ "children-per-woman-un": [
+  "live births per woman",
+  "fertility_rate__sex_all__age_all__variant_estimates"
+ ],
+ "period-average-age-of-mothers": [
+  "years",
+  "mean_age_childbearing_hist"
+ ],
+ "migrant-stock-share": [
+  "%",
+  "immigrant_share_of_dest_population_all"
+ ],
+ "migrant-stock-total": [
+  "immigrants",
+  "immigrants_all"
+ ],
+ "refugee-population-by-country-or-territory-of-asylum": [
+  "people",
+  "refugees"
+ ],
+ "refugee-population-by-country-or-territory-of-origin": [
+  "people",
+  "refugees"
+ ],
+ "share-of-population-urban": [
+  "%",
+  "share__area_type_urban__data_type_estimates"
+ ],
+ "share-of-urban-population-living-in-slums": [
+  "%",
+  "_11_1_1__en_lnd_slum"
+ ],
+ "age-dependency-ratio-of-working-age-population": [
+  "%",
+  "dependency_ratio__sex_all__age_total__variant_estimates"
+ ],
+ "one-person-households": [
+  "%",
+  "share_of_one_person_households"
+ ],
+ "marriage-rate-per-1000-inhabitants": [
+  "per 1,000 people",
+  "value__gender_both__indicator_marriage_rate"
+ ],
+ "divorces-per-1000-people": [
+  "per 1,000 people",
+  "value__gender_both__indicator_divorce_rate"
+ ],
+ "share-of-births-outside-marriage": [
+  "%",
+  "births_outside_marriage"
+ ],
+ "life-expectancy": [
+  "years",
+  "life_expectancy_0"
+ ],
+ "womens-life-expectancy-at-birth": [
+  "years",
+  "life_expectancy__sex_female__age_0__variant_estimates"
+ ],
+ "child-mortality": [
+  "deaths per 100 live births",
+  "child_mortality_rate"
+ ],
+ "infant-mortality": [
+  "deaths per 100 live births",
+  "observation_value__indicator_infant_mortality_rate__sex_total__wealth_quintile_total__unit_of_measure_deaths_per_100_live_births"
+ ],
+ "maternal-mortality": [
+  "deaths per 100,000 live births",
+  "mmr"
+ ],
+ "number-of-maternal-deaths": [
+  "Deaths",
+  "number_of_maternal_deaths"
+ ],
+ "births-attended-by-health-staff-sdgs": [
+  "% of total",
+  "sh_sta_brtc_zs"
+ ],
+ "death-rate-from-suicides-gho": [
+  "deaths per 100,000 people",
+  "death_rate100k__age_group_age_standardized__sex_both_sexes__cause_self_harm"
+ ],
+ "share-of-adults-who-smoke": [
+  "% of adults",
+  "tobacco_use_pct_age_std__sex_both_sexes"
+ ],
+ "total-alcohol-consumption-per-capita-litres-of-pure-alcohol": [
+  "liters of pure alcohol, projected estimates, 15+ years of age",
+  "sh_alc_pcap_li"
+ ],
+ "share-of-adults-defined-as-obese": [
+  "%",
+  "obesity_among_adults__bmi__gt__30_kg_m2__crude_estimate__pct__sex_both_sexes__age_group_18plus__years_of_age"
+ ],
+ "share-of-adults-who-are-overweight": [
+  "%",
+  "overweight_among_adults__bmi__gt__25_kg_m2__age_standardized_estimate__pct__sex_both_sexes__age_group_18plus__years_of_age"
+ ],
+ "diabetes-prevalence": [
+  "% of population ages 20 to 79",
+  "sh_sta_diab_zs"
+ ],
+ "share-of-the-population-infected-with-hiv": [
+  "%",
+  "hiv_prevalence__age_15_49__sex_total__estimate_central"
+ ],
+ "death-rate-from-hivaids-who": [
+  "deaths per 100,000 people",
+  "death_rate100k__age_group_allages__sex_both_sexes__cause_hiv_aids"
+ ],
+ "incidence-of-tuberculosis-sdgs": [
+  "cases per 100,000 people",
+  "e_inc_100k"
+ ],
+ "incidence-of-malaria": [
+  "per 1,000 population at risk",
+  "sh_mlr_incd_p3"
+ ],
+ "cancer-death-rate-crude-vs-age-standardized-who-mdb": [
+  "deaths per 100,000 people",
+  "death_rate_age_standardized__sex_both_sexes__age_group_all_ages__cause_malignant_neoplasms"
+ ],
+ "death-rate-from-cardiovascular-disease-age-standardized-ghe": [
+  "deaths per 100,000 people",
+  "death_rate100k__age_group_age_standardized__sex_both_sexes__cause_cardiovascular_diseases"
+ ],
+ "outdoor-air-pollution-exposure": [
+  "µg/m³",
+  "population_weighted_pm25"
+ ],
+ "mortality-rate-attributable-to-wash": [
+  "per 100,000 population",
+  "_3_9_2__sh_sta_washari"
+ ],
+ "death-rates-from-drug-use-disorders-who": [
+  "deaths per 100,000 people",
+  "death_rate100k__age_group_allages__sex_both_sexes__cause_drug_use_disorders"
+ ],
+ "physicians-per-1000-people": [
+  "per 1,000 people",
+  "sh_med_phys_zs"
+ ],
+ "nurses-and-midwives-per-1000-people": [
+  "per 1,000 people",
+  "sh_med_numw_p3"
+ ],
+ "hospital-beds-per-1000-people": [
+  "per 1,000 people",
+  "sh_med_beds_zs"
+ ],
+ "total-healthcare-expenditure-gdp": [
+  "%",
+  "current_health_expenditure__che__as_percentage_of_gross_domestic_product__gdp__pct"
+ ],
+ "annual-healthcare-expenditure-per-capita": [
+  "current international $",
+  "sh_xpd_chex_pp_cd"
+ ],
+ "public-health-expenditure-share-gdp": [
+  "% of GDP",
+  "share_gdp"
+ ],
+ "share-of-children-vaccinated-against-measles": [
+  "%",
+  "coverage__antigen_mcv1"
+ ],
+ "polio-vaccine-coverage-of-one-year-olds": [
+  "%",
+  "coverage__antigen_pol3"
+ ],
+ "covid?interval=cum&metric=deaths&relative=absolute": [
+  "deaths",
+  "total_deaths"
+ ],
+ "covid?interval=cum&metric=cases&relative=absolute": [
+  "cases",
+  "total_cases"
+ ],
+ "number-of-deaths-from-suicide-ghe": [
+  "deaths",
+  "death_count__age_group_allages__sex_both_sexes__cause_self_harm"
+ ],
+ "adolescent-fertility-15-19": [
+  "per 1,000 population",
+  "_3_7_2__sp_dyn_adkl__15_to_19_years_old"
+ ],
+ "contraceptive-prevalence-any-methods-of-women-ages-15-49": [
+  "% of women ages 15-49",
+  "sp_dyn_conu_zs"
+ ],
+ "prevalence-of-undernourishment": [
+  "percent",
+  "_2_1_1_prevalence_of_undernourishment__000000000024000__value__006121__percent"
+ ],
+ "share-of-children-younger-than-5-who-suffer-from-stunting": [
+  "%",
+  "stunting_prevalence_among_children_under_5_years_of_age__pct_height_for_age__lt__2_sd__survey_based_estimates__sex_both_sexes"
+ ],
+ "share-of-population-with-moderate-or-severe-food-insecurity": [
+  "percent",
+  "prevalence_of_moderate_or_severe_food_insecurity_in_the_total_population__percent__3_year_average__00210091__value__006121__percent"
+ ],
+ "share-healthy-diet-unaffordable": [
+  "%",
+  "percent_of_the_population_who_cannot_afford_a_healthy_diet"
+ ],
+ "prevalence-of-anemia-in-children": [
+  "% of children under 5",
+  "sh_anm_chld_zs"
+ ],
+ "daily-per-capita-caloric-supply": [
+  "kilocalories per day",
+  "daily_calories"
+ ],
+ "average-height-of-men": [
+  "centimeters",
+  "mean_male_height__cm"
+ ],
+ "average-height-of-women": [
+  "centimeters",
+  "mean_female_height__cm"
+ ],
+ "gdp-worldbank-constant-usd": [
+  "constant 2015 US$",
+  "ny_gdp_mktp_kd"
+ ],
+ "gdp-worldbank": [
+  "international-$ in 2021 prices",
+  "ny_gdp_mktp_pp_kd"
+ ],
+ "gdp-per-capita-worldbank": [
+  "international-$ in 2021 prices",
+  "ny_gdp_pcap_pp_kd"
+ ],
+ "gdp-per-capita-worldbank-constant-usd": [
+  "constant 2015 US$",
+  "ny_gdp_pcap_kd"
+ ],
+ "gross-national-income-per-capita-worldbank": [
+  "international-$ in 2021 prices",
+  "ny_gnp_pcap_pp_kd"
+ ],
+ "real-gdp-growth": [
+  "%",
+  "gross_domestic_product__gdp__constant_prices__percent_change_observation"
+ ],
+ "inflation-of-consumer-prices": [
+  "annual %",
+  "fp_cpi_totl_zg"
+ ],
+ "unemployment-rate": [
+  "%",
+  "sl_uem_totl_zs"
+ ],
+ "unemployment-rate-women": [
+  "%",
+  "sl_uem_totl_fe_zs"
+ ],
+ "unemployment-rate-for-young-people": [
+  "%",
+  "sl_uem_1524_zs"
+ ],
+ "employment-to-population-ratio": [
+  "%",
+  "sl_emp_totl_sp_zs"
+ ],
+ "female-labor-force-participation-rates": [
+  "%",
+  "sl_tlf_cact_fe_zs"
+ ],
+ "share-in-informal-employment": [
+  "%",
+  "_8_3_1__sl_isv_ifem__no_breakdown__both_sexes"
+ ],
+ "annual-working-hours-per-worker": [
+  "hours per worker",
+  "working_hours_omm"
+ ],
+ "labor-productivity-per-hour-pennworldtable": [
+  "international-$ in 2021 prices per hour",
+  "productivity"
+ ],
+ "labor-share-of-gdp": [
+  "%",
+  "_10_4_1__sl_emp_gtotl"
+ ],
+ "share-of-population-in-extreme-poverty": [
+  "%",
+  "headcount_ratio__ppp_version_2021__poverty_line_300__welfare_type_income_or_consumption__table_income_or_consumption_consolidated__survey_comparability_no_spells"
+ ],
+ "economic-inequality-gini-index": [
+  "",
+  "gini__welfare_type_income_or_consumption__table_income_or_consumption_consolidated__survey_comparability_no_spells"
+ ],
+ "multidimensional-poverty-index-mpi": [
+  "",
+  "mpi__area_national__flavor_current_margin_estimate"
+ ],
+ "children-aged-5-17-engaged-in-labor": [
+  "%",
+  "_8_7_1__sl_tlf_chldea__5_to_17_years_old__both_sexes"
+ ],
+ "average-hourly-earnings": [
+  "international-$ in 2021 prices",
+  "average_hourly_earnings_employees_by_sex__sex_total__classif1_currency__2021_ppp_dollar"
+ ],
+ "youth-not-in-education-employment-training": [
+  "%",
+  "_8_6_1__sl_tlf_neet__both_sexes"
+ ],
+ "tax-revenues-as-a-share-of-gdp-unu-wider": [
+  "% of GDP",
+  "tax_inc_sc"
+ ],
+ "historical-gov-spending-gdp": [
+  "% of GDP",
+  "expenditure"
+ ],
+ "gross-public-sector-debt-as-a-proportion-of-gdp": [
+  "%",
+  "_17_13_1__dp_dod_dld2_cr_cg_z1"
+ ],
+ "trade-as-share-of-gdp": [
+  "% of GDP",
+  "ne_trd_gnfs_zs"
+ ],
+ "value-of-exported-goods-and-services": [
+  "constant 2015 US$",
+  "ne_exp_gnfs_kd"
+ ],
+ "value-of-imported-goods-and-services": [
+  "constant 2015 US$",
+  "ne_imp_gnfs_kd"
+ ],
+ "foreign-direct-investment-net-inflows-as-share-of-gdp": [
+  "% of GDP",
+  "bx_klt_dinv_wd_gd_zs"
+ ],
+ "remittances?metric=share_of_gdp": [
+  "% of GDP",
+  "bx_trf_pwkr_dt_gd_zs"
+ ],
+ "international-tourist-trips": [
+  "arrivals",
+  "in_tour_arrivals_trips_total_overnight_vis_tourists"
+ ],
+ "tourism-gdp-proportion-of-total-gdp": [
+  "%",
+  "tourism_share_gdp"
+ ],
+ "agriculture-share-gdp": [
+  "% of GDP",
+  "nv_agr_totl_zs"
+ ],
+ "manufacturing-value-added-to-gdp": [
+  "% of GDP",
+  "nv_ind_manf_zs"
+ ],
+ "share-of-employment-in-agriculture": [
+  "%",
+  "share_employed_agriculture"
+ ],
+ "food-expenditure-per-person-per-year": [
+  "current US$",
+  "food_expenditure"
+ ],
+ "share-of-consumer-expenditure-spent-on-food": [
+  "%",
+  "food_as_share_of_all_expenditure"
+ ],
+ "external-debt-as-a-share-of-gni": [
+  "%",
+  "_17_13_1__dt_dod_dect_gn_zs"
+ ],
+ "total-market-capitalization-listed-domestic-companies-share-gdp": [
+  "% of GDP",
+  "cm_mkt_lcap_gd_zs"
+ ],
+ "international-tourist-departures": [
+  "departures",
+  "out_tour_departures_trips_total_overnight_vis_tourists"
+ ],
+ "human-development-index": [
+  "",
+  "hdi__sex_total"
+ ],
+ "happiness-cantril-ladder": [
+  "",
+  "cantril_ladder_score"
+ ],
+ "cross-country-literacy-rates": [
+  "%",
+  "literacy_rate"
+ ],
+ "mean-years-of-schooling-long-run": [
+  "years",
+  "mf_youth_and_adults__15_64_years__average_years_of_education"
+ ],
+ "total-government-expenditure-on-education-gdp": [
+  "% of GDP",
+  "combined_expenditure_share_gdp"
+ ],
+ "gross-enrollment-ratio-in-tertiary-education": [
+  "%",
+  "gross_enrolment_ratio_for_tertiary_education__both_sexes__pct__ger_5t8"
+ ],
+ "share-of-students-at-end-of-primary-education-achieving-minimum-reading-proficiency": [
+  "%",
+  "proportion_of_students_at_the_end_of_primary_education_achieving_at_least_a_minimum_proficiency_level_in_reading__both_sexes__pct__read_primary"
+ ],
+ "research-spending-gdp": [
+  "% of GDP",
+  "gb_xpd_rsdv_gd_zs"
+ ],
+ "researchers-in-rd-per-million-people": [
+  "per million people",
+  "sp_pop_scie_rd_p6"
+ ],
+ "scientific-publications-per-million": [
+  "articles per million people",
+  "articles_per_million_people"
+ ],
+ "patent-applications-per-million": [
+  "applications per million people",
+  "patents_per_million_people"
+ ],
+ "share-of-individuals-using-the-internet": [
+  "% of population",
+  "it_net_user_zs"
+ ],
+ "number-of-internet-users": [
+  "people",
+  "it_net_user_zs_number"
+ ],
+ "mobile-cellular-subscriptions-per-100-people": [
+  "per 100 people",
+  "it_cel_sets_p2"
+ ],
+ "air-passengers-carried": [
+  "",
+  "is_air_psgr"
+ ],
+ "registered-vehicles-per-1000-people": [
+  "vehicles per 1,000 people",
+  "number_of_registered_vehicles_per_thousand"
+ ],
+ "homicide-rate-unodc": [
+  "homicides per 100,000 population",
+  "value__category_total__sex_total__age_total__unit_of_measurement_rate_per_100_000_population"
+ ],
+ "homicides-unodc": [
+  "homicides",
+  "value__category_total__sex_total__age_total__unit_of_measurement_counts"
+ ],
+ "homicide-rates-from-firearms": [
+  "homicides per 100,000 population",
+  "value__category_a_firearm__sex_total__age_total__unit_of_measurement_rate_per_100_000_population"
+ ],
+ "terrorism-deaths": [
+  "deaths",
+  "total_killed"
+ ],
+ "deaths-in-armed-conflicts-by-country": [
+  "deaths",
+  "number_deaths_ongoing_conflicts__conflict_type_all"
+ ],
+ "military-spending-as-a-share-of-gdp-sipri": [
+  "% of GDP",
+  "share_gdp"
+ ],
+ "military-spending-sipri": [
+  "constant 2024 US$",
+  "constant_usd"
+ ],
+ "armed-forces-personnel": [
+  "",
+  "ms_mil_totl_p1"
+ ],
+ "death-rate-road-traffic-injuries": [
+  "per 100,000 population",
+  "_3_6_1__sh_sta_traf__both_sexes"
+ ],
+ "earthquake-deaths": [
+  "deaths",
+  "deaths_total_earthquakes_yearly"
+ ],
+ "electoral-democracy-index": [
+  "",
+  "electdem_vdem__estimate_best"
+ ],
+ "liberal-democracy-index": [
+  "",
+  "libdem_vdem__estimate_best"
+ ],
+ "human-rights-index-vdem": [
+  "",
+  "civ_libs_vdem__estimate_best"
+ ],
+ "freedom-of-expression-index": [
+  "",
+  "freeexpr_vdem__estimate_best"
+ ],
+ "political-corruption-index": [
+  "",
+  "corruption_vdem__estimate_best"
+ ],
+ "share-of-women-in-parliament": [
+  "%",
+  "wom_parl_vdem__estimate_best"
+ ],
+ "press-freedom-index-rsf": [
+  "",
+  "press_freedom_score"
+ ],
+ "religious-composition?indicator=share&religion=christians": [
+  "percentage",
+  "share__religion_christians"
+ ],
+ "religious-composition?indicator=share&religion=muslims": [
+  "percentage",
+  "share__religion_muslims"
+ ],
+ "religious-composition?indicator=share&religion=religiously_unaffiliated": [
+  "percentage",
+  "share__religion_religiously_unaffiliated"
+ ],
+ "annual-co2-emissions-per-country": [
+  "tonnes",
+  "emissions_total"
+ ],
+ "co-emissions-per-capita": [
+  "tonnes per person",
+  "emissions_total_per_capita"
+ ],
+ "cumulative-co-emissions": [
+  "tonnes",
+  "cumulative_emissions_total"
+ ],
+ "annual-share-of-co2-emissions": [
+  "%",
+  "emissions_total_as_share_of_global"
+ ],
+ "total-ghg-emissions": [
+  "tonnes of CO₂ equivalents",
+  "annual_emissions_ghg_total_co2eq"
+ ],
+ "per-capita-ghg-emissions": [
+  "tonnes of CO₂ equivalents per person",
+  "annual_emissions_ghg_total_co2eq_per_capita"
+ ],
+ "methane-emissions": [
+  "tonnes of CO₂ equivalents",
+  "annual_emissions_ch4_total_co2eq"
+ ],
+ "annual-temperature-anomalies": [
+  "°C",
+  "temperature_anomaly"
+ ],
+ "average-precipitation-per-year": [
+  "millimeters",
+  "total_precipitation"
+ ],
+ "forest-area-as-share-of-land-area": [
+  "%",
+  "forest_share"
+ ],
+ "forest-area-km": [
+  "hectares",
+  "_1a_forestarea"
+ ],
+ "annual-deforestation": [
+  "hectares per year",
+  "_1d_deforestation"
+ ],
+ "annual-area-burnt-by-wildfires": [
+  "hectares",
+  "area_ha"
+ ],
+ "terrestrial-protected-areas": [
+  "% of total land area",
+  "er_lnd_ptld_zs"
+ ],
+ "red-list-index": [
+  "index",
+  "_15_5_1__er_rsk_lst"
+ ],
+ "plastic-waste-per-capita": [
+  "kilograms per person per day",
+  "per_capita_plastic_waste__kg_person_day"
+ ],
+ "per-capita-ocean-plastic-waste": [
+  "kilograms per person",
+  "mismanaged_plastic_waste_to_ocean_per_capita__kg_per_year"
+ ],
+ "renewable-water-resources-per-capita": [
+  "cubic meters",
+  "er_h2o_intr_pc"
+ ],
+ "annual-freshwater-withdrawals": [
+  "billion cubic meters",
+  "er_h2o_fwtl_k3"
+ ],
+ "water-withdrawals-per-capita": [
+  "cubic meters per person",
+  "total_water_withdrawal_per_capita"
+ ],
+ "drinking-water?metric=share_of_population&residence=total&service_level=at_least_basic": [
+  "%",
+  "wat_basal__residence_total"
+ ],
+ "share-without-improved-sanitation": [
+  "%",
+  "san_imp_without__residence_total"
+ ],
+ "share-of-the-population-with-access-to-electricity": [
+  "% of population",
+  "eg_elc_accs_zs"
+ ],
+ "per-capita-electricity-generation": [
+  "kilowatt-hours",
+  "per_capita_total_generation__kwh"
+ ],
+ "electricity-generation": [
+  "terawatt-hours",
+  "total_generation__twh"
+ ],
+ "share-electricity-renewables": [
+  "%",
+  "renewable_share_of_electricity__pct"
+ ],
+ "share-electricity-solar": [
+  "%",
+  "solar_share_of_electricity__pct"
+ ],
+ "share-electricity-wind": [
+  "%",
+  "wind_share_of_electricity__pct"
+ ],
+ "share-electricity-nuclear": [
+  "%",
+  "nuclear_share_of_electricity__pct"
+ ],
+ "share-electricity-fossil-fuels": [
+  "%",
+  "fossil_share_of_electricity__pct"
+ ],
+ "per-capita-energy-use": [
+  "kilowatt-hours per person",
+  "total_energy_supply_per_capita_kwh"
+ ],
+ "primary-energy-cons": [
+  "terawatt-hours",
+  "total_energy_supply_twh"
+ ],
+ "installed-solar-pv-capacity": [
+  "gigawatts",
+  "solar__total_gw"
+ ],
+ "cumulative-installed-wind-energy-capacity-gigawatts": [
+  "gigawatts",
+  "wind__total_gw"
+ ],
+ "oil-production-by-country": [
+  "terawatt-hours",
+  "oil_production_twh"
+ ],
+ "gas-production-by-country": [
+  "terawatt-hours",
+  "gas_production_twh"
+ ],
+ "coal-production-by-country": [
+  "terawatt-hours",
+  "coal_production_twh"
+ ],
+ "electric-car-sales-share": [
+  "%",
+  "ev_sales_share"
+ ],
+ "minerals?measure=absolute&metric=production&mineral=gold&type=mine": [
+  "tonnes",
+  "production_gold_mine_tonnes"
+ ],
+ "minerals?measure=absolute&metric=production&mineral=silver&type=mine": [
+  "tonnes",
+  "production_silver_mine_tonnes"
+ ],
+ "minerals?measure=absolute&metric=production&mineral=copper&type=mine": [
+  "tonnes",
+  "production_copper_mine_tonnes"
+ ],
+ "minerals?measure=absolute&metric=production&mineral=lithium&type=mine": [
+  "tonnes",
+  "production_lithium_mine_tonnes"
+ ],
+ "agricultural-land": [
+  "hectares",
+  "agricultural_land__00006610__area__005110__hectares"
+ ],
+ "share-of-land-area-used-for-agriculture": [
+  "% of land area",
+  "ag_lnd_agri_zs"
+ ],
+ "cereal-yield": [
+  "tonnes per hectare",
+  "cereals__00001717__yield__005412__tonnes_per_hectare"
+ ],
+ "cereal-production": [
+  "tonnes",
+  "cereals__00001717__production__005510__tonnes"
+ ],
+ "maize-production": [
+  "tonnes",
+  "maize__00000056__production__005510__tonnes"
+ ],
+ "wheat-production": [
+  "tonnes",
+  "wheat__00000015__production__005510__tonnes"
+ ],
+ "rice-production": [
+  "tonnes",
+  "rice__00000027__production__005510__tonnes"
+ ],
+ "coffee-bean-production": [
+  "tonnes",
+  "coffee__green__00000656__production__005510__tonnes"
+ ],
+ "avocado-production": [
+  "tonnes",
+  "avocados__00000572__production__005510__tonnes"
+ ],
+ "meat-production-tonnes": [
+  "tonnes",
+  "meat__total__00001765__production__005510__tonnes"
+ ],
+ "meat-supply-per-person": [
+  "kilograms per year per capita",
+  "meat__total__00002943__food_available_for_consumption__0645pc__kilograms_per_year_per_capita"
+ ],
+ "fish-and-seafood-consumption-per-capita": [
+  "kilograms per year per capita",
+  "fish_and_seafood__00002960__food_available_for_consumption__0645pc__kilograms_per_year_per_capita"
+ ],
+ "fish-seafood-production": [
+  "tonnes",
+  "fish_and_seafood__00002960__production__005511__tonnes"
+ ],
+ "milk-production-tonnes": [
+  "tonnes",
+  "milk__00001780__production__005510__tonnes"
+ ],
+ "soybean-production": [
+  "tonnes",
+  "soybeans__00000236__production__005510__tonnes"
+ ],
+ "cocoa-bean-production": [
+  "tonnes",
+  "cocoa_beans__00000661__production__005510__tonnes"
+ ],
+ "global-food?item=bananas&metric=production&per_capita=false&unit=tonnes": [
+  "tonnes",
+  "bananas__00000486__production__005510__tonnes"
+ ],
+ "global-food?item=sugar_crops&metric=production&per_capita=false&unit=tonnes": [
+  "tonnes",
+  "sugar_crops__00001723__production__005510__tonnes"
+ ],
+ "fertilizer-use-per-hectare-of-cropland": [
+  "kilograms per hectare",
+  "all_fertilizers_per_cropland"
+ ],
+ "pesticide-use-tonnes": [
+  "tonnes",
+  "pesticides__total__00001357__agricultural_use__005157__tonnes"
+ ],
+ "yearly-number-of-objects-launched-into-outer-space": [
+  "objects",
+  "annual_launches"
+ ]
+}

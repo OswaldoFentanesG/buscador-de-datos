@@ -1,0 +1,53 @@
+name: Actualizar y publicar
+
+on:
+  schedule:
+    - cron: '17 11 * * *' # 5:17 en Ciudad de México
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install pycountry==26.2.16
+      - uses: actions/cache/restore@v6
+        with:
+          path: datos
+          key: datos-${{ github.run_id }}
+          restore-keys: datos-
+      - run: python traer.py
+      - run: python construir.py
+      - uses: actions/cache/save@v6
+        with:
+          path: datos
+          key: datos-${{ github.run_id }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: sitio
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - id: pagina
+        uses: actions/deploy-pages@v5
