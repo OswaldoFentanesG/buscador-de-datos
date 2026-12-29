@@ -34,12 +34,13 @@ for l in open(R/'temas.txt',encoding='utf-8'):
     for p,v in P.items():
         a=min(v);D[p]=[a]+[v.get(y) for y in range(a,max(v)+1)]
     temas.append(dict(s=s,q=q,g=cat,h=HASTA.get(s,0),t=t,k=k,e=m['chart'].get('title') or c['titleShort'],u=un,f=m['chart'].get('citation') or c['citationShort'],c=c['citationLong'],a=c['lastUpdated'],n=c.get('nextUpdate',''),d=D))
-js=json.dumps(dict(fecha=datetime.date.today().isoformat(),iso=usados,temas=temas),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+js=json.dumps(dict(fecha=datetime.date.today().isoformat(),iso=usados,mapa=json.loads((R/'mapa.json').read_text(encoding='utf-8')),temas=temas),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 h=(R/'plantilla.html').read_text(encoding='utf-8');assert h.count('/*DATOS*/')==1
 total=len(temas)+len(fuera)
 for x in fuera: print('::warning::Tema fuera:',*x)
 if len(temas)<total*.9 or len(usados)<200: sys.exit(f'Demasiados problemas: {len(temas)} de {total} temas y {len(usados)} países. No se publica.')
 (R/'sitio').mkdir(exist_ok=True)
 (R/'sitio'/'index.html').write_text(h.replace('/*DATOS*/',js),encoding='utf-8')
+if (R/'vista.png').exists(): (R/'sitio'/'vista.png').write_bytes((R/'vista.png').read_bytes())
 if '--nuevos' in sys.argv: (R/'control.json').write_text(json.dumps(nuevo,ensure_ascii=False,indent=1)+'\n')
 print(len(temas),'temas,',len(usados)-1,'países y territorios,',round(len(js)/1e6,1),'MB')

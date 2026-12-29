@@ -4,9 +4,16 @@
 <title>Buscador de Datos</title>
 <meta name="description" content="Busca cifras de 250 países y territorios: población, economía, salud, energía y más. Cada dato muestra su fuente original y su fecha.">
 <meta name="claude:search" content="Buscador en español de datos verificables por país. Se escribe un tema y un país y muestra la cifra más reciente, su fuente original, una gráfica, la comparación entre países y la clasificación mundial, con descarga en CSV y JSON.">
+<meta property="og:title" content="Buscador de Datos">
+<meta property="og:description" content="Cifras de 250 países y territorios con su fuente original: mapas, comparaciones y descargas gratis.">
+<meta property="og:image" content="https://oswaldofentanesg.github.io/buscador-de-datos/vista.png">
+<meta property="og:url" content="https://oswaldofentanesg.github.io/buscador-de-datos/"><meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23b8301a'/%3E%3Cpath d='M7 24V16h4v8zm7 0V8h4v16zm7 0V12h4v12z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#f3efe9);--panel:light-dark(#fff,#24211e);--soft:light-dark(#5b554e,#b5ada3);--line:light-dark(#cfc9c0,#3d3833);--red:light-dark(#b8301a,#ff8066)}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#f3efe9);--panel:light-dark(#fff,#24211e);--soft:light-dark(#5b554e,#b5ada3);--line:light-dark(#cfc9c0,#3d3833);--red:light-dark(#b8301a,#ff8066);
+--c0:light-dark(#b8301a,#e8604a);--c1:light-dark(#3f7fbf,#4d8fd0);--c2:#b98a00;--c3:light-dark(#7b5ea7,#8f72bd);--c4:light-dark(#4b8f5a,#4b9a5e);--c5:light-dark(#c2578f,#cf5f9b);
+--m0:light-dark(#f9ddd4,#4a2a22);--m1:light-dark(#f0bbab,#74392b);--m2:light-dark(#e2917b,#a04b38);--m3:light-dark(#cc6248,#cb6650);--m4:light-dark(#a33920,#ec917c);--m5:light-dark(#6b1d0e,#ffc9ba)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -38,8 +45,19 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-deco
 #msg{position:fixed;bottom:20px;left:50%;translate:-50%;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:4px;z-index:2}#msg:empty{display:none}
 footer{padding:20px 20px 60px!important}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}section{padding:18px 16px}.go{padding:0 16px}#ej{flex-wrap:nowrap;overflow-x:auto}#ej button{flex:none}h1{margin:12px 0 14px}.link{font-size:14px}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 14px;overflow-x:auto}.tabs button{border:0;background:none;border-radius:0;border-bottom:3px solid transparent;flex:none;padding:0 14px}.tabs [aria-selected=true]{border-color:var(--red);font-weight:700}
+.cont{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px}.cont label{font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center}.cont select{color:var(--ink);font-size:15px}
+.anio{display:flex;gap:12px;align-items:center;margin:0 0 12px}.anio input{flex:1;max-width:460px;accent-color:var(--red);min-height:44px}.anio b{font-size:22px;font-variant-numeric:tabular-nums}
+.desl{overflow-x:auto}#m{height:auto;min-width:620px}#m .p{stroke:var(--panel);stroke-width:5;fill:var(--bg)}#m .p[data-pais]{cursor:pointer}#m .p[data-pais]:hover,#m .p.yo{stroke:var(--ink);stroke-width:14}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft)}.ley i{display:inline-block;width:22px;height:12px;margin-right:6px;vertical-align:-1px}
+#r{height:440px}#tabla{max-height:560px}#tabla td:nth-child(n+3),#tabla th:nth-child(n+3){text-align:right;padding-right:0;padding-left:18px}
+.menu{position:relative}.menu summary{border:1px solid var(--line);border-radius:4px;padding:0 16px;text-decoration:none;list-style:none}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:"";border:5px solid transparent;border-top-color:currentColor;margin:5px 0 0 9px}.menu summary:hover,.menu[open] summary{border-color:var(--ink)}
+.menu>div{position:absolute;left:0;bottom:calc(100% + 4px);background:var(--panel);border:1px solid var(--ink);border-radius:4px;z-index:3;width:max-content;max-width:min(330px,80vw);padding:6px 0}.menu>div button,.menu>div a{display:block;width:100%;border:0;border-radius:0;background:none;min-height:42px;padding:9px 16px;text-decoration:none}.menu>div button:hover,.menu>div a:hover{background:var(--bg);color:inherit}
+.mas{display:flex;align-items:flex-start;gap:6px}#temas .mas .link{flex:1}.mas button:last-child{min-height:30px;width:32px;flex:none;padding:0;text-align:center;line-height:1}.mas [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.emb header.w,.emb h1,.emb form,.emb #ej,.emb #vivo,.emb #base,.emb #cat,.emb #segs,.emb #pro,.emb footer,.emb .noemb{display:none}.emb .w{padding:0}.emb section{margin:0}
+@media(max-width:760px){.menu>div{position:fixed;left:16px;right:16px;bottom:16px;width:auto;max-width:none;box-shadow:0 0 0 100vmax #0006}#r{height:360px}#tabla td,#tabla th{white-space:normal;overflow-wrap:normal;padding-right:8px}#tabla td:nth-child(n+3),#tabla th:nth-child(n+3){padding-left:8px}.tabs button{padding:0 11px}}
 </style></head><body>
-<header class="w"><b>Buscador de Datos</b><nav><button class="link" id="navt">Temas</button><button class="link" id="navs">Seguidos</button><button class="link" id="navp">Free y Pro</button></nav></header>
+<header class="w"><b>Buscador de Datos</b><nav><button class="link" id="navt">Temas</button><button class="link" id="navb">Mi base</button><button class="link" id="navs">Seguidos</button><button class="link" id="navp">Free y Pro</button></nav></header>
 <main class="w">
 <h1>Datos del mundo con su fuente a la vista</h1>
 <form id="f" role="search"><input id="q" type="search" aria-label="Qué dato buscas" placeholder="Un tema y un país: inflación Perú" autocomplete="off" list="sug" required><datalist id="sug"></datalist><button class="go">Buscar</button></form>
@@ -47,10 +65,11 @@ footer{padding:20px 20px 60px!important}
 <p id="voz" class="soft" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></p>
 <div id="out"></div>
 <div id="vivo"></div>
+<section id="base"><header><h2>Mi base de datos</h2><span class="soft">Junta varios temas y descárgalos en un solo archivo</span></header><div id="basec"></div></section>
 <section id="cat"><header><h2>Todos los temas</h2></header><div id="temas"></div></section>
 <section id="segs"><header><h2>Búsquedas que sigues</h2></header><div id="seg"></div><p class="soft">Se guardan solo en este navegador.</p></section>
 <section id="pro"><header><h2>Free y Pro</h2></header><div class="plans">
-<div><h3>Free, completo</h3><ul><li>Todas las fuentes y todos los países</li><li>Gráficas, comparación y clasificación mundial</li><li>Descargas en CSV y JSON</li><li>Seguir búsquedas y detectar cambios</li></ul></div>
+<div><h3>Free, completo</h3><ul><li>Todas las fuentes y todos los países</li><li>Gráficas, mapas, comparación y clasificación mundial</li><li>Relación entre dos temas</li><li>Descargas en CSV, JSON e imagen, también de varios temas juntos</li><li>Seguir búsquedas y detectar cambios</li></ul></div>
 <div><h3>Pro, para uso diario</h3><p class="soft">Próximamente. Todo lo del Free, más:</p><ul><li>Avisos por correo cuando cambia un dato</li><li>Búsquedas sincronizadas entre dispositivos</li><li>Descargas masivas programadas</li><li>API para conectar tus proyectos</li></ul></div></div></section>
 </main>
 <footer class="w soft" id="pie"></footer><div id="msg" role="status"></div>
@@ -76,7 +95,7 @@ const LAT=['MX','BR','AR','CO','CL','PE']
 for(const [n,c] of Object.entries({mundo:'W',mundial:'W',world:'W',global:'W',eeuu:'US','ee uu':'US',usa:'US',norteamerica:'US',inglaterra:'GB',holanda:'NL',corea:'KR','republica checa':'CZ','costa de marfil':'CI',birmania:'MM',congo:'CG',palestina:'PS',mejico:'MX','arabia saudita':'SA',turquia:'TR'}))PA.push([n,[c]])
 PA.push(['america latina',LAT],['latinoamerica',LAT],['hispanoamerica',LAT],['europa',['DE','FR','GB','IT','ES','PL']],['asia',['CN','IN','JP','ID','KR','VN']],['africa',['NG','ET','EG','ZA','KE','MA']],['centroamerica',['GT','HN','SV','NI','CR','PA']])
 PA.sort((a,b)=>b[0].length-a[0].length)
-const VAC=new Set('de del la el en y a los las por para que un una con cual cuales es son hay tiene tienen cuanto cuanta cuantos cuantas como se su al mundo pais paises dato datos estadistica estadisticas cifra cifras numero total mas menos mayor menor ranking top lista mejor peor actual hoy sobre entre vs contra quiero saber the of in and comparar compara comparacion comparado evolucion historia historico historica porcentaje tasa indice nivel cantidad promedio grafica tabla ultimo ultima ultimos anual ano anos valor desde hasta que donde esta este mil cada dame dime busca buscar'.split(' '))
+const VAC=new Set('de del la el en y a los las por para que un una con cual cuales es son hay tiene tienen cuanto cuanta cuantos cuantas como se su al mundo pais paises dato datos estadistica estadisticas cifra cifras numero total mas menos mayor menor ranking top lista mejor peor actual hoy sobre entre vs contra quiero saber the of in and comparar compara comparacion comparado evolucion historia historico historica porcentaje tasa indice nivel cantidad promedio grafica tabla ultimo ultima ultimos anual ano anos valor desde hasta que donde esta este mil cada dame dime busca buscar mapa mapas'.split(' '))
 const raiz=w=>w.length>5&&w.endsWith('es')?w.slice(0,-2):w.length>3&&/[sae o]$/.test(w)?w.replace(/s$/,'').replace(/[aeo]$/,''):w
 const lejos=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return 9;let p=[...Array(b.length+1).keys()],pp;for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(pp&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],pp[j-2]+1)}pp=p;p=c}return p[b.length]}
 const pal=s=>N(s).split(' ').filter(w=>w&&!VAC.has(w)).map(raiz)
@@ -86,34 +105,39 @@ const FRE={};for(const d of DOC)for(const w of d.m.keys())FRE[w]=(FRE[w]||0)+1
 const PREF=new Set(['gdp-worldbank-constant-usd','share-of-population-in-extreme-poverty','share-of-individuals-using-the-internet','homicide-rate-unodc','international-tourist-trips','per-capita-energy-use','electricity-generation','physicians-per-1000-people','military-spending-sipri','drinking-water','covid','average-hourly-earnings','mortality-rate-x','electoral-democracy-index','mean-years-of-schooling-long-run'])
 const casa=(q,w)=>q===w?1:q.length>3&&w.startsWith(q)&&w.length-q.length<5?.75:w.length>4&&q.startsWith(w)?.6:!FRE[q]&&q.length>5&&q[0]===w[0]&&lejos(q,w,q.length>8?2:1)<=(q.length>8?2:1)?.55:0
 function entender(q){
-  let t=` ${N(q)} `;let ps=[]
+  const q0=` ${N(q)} `,pos={};let t=q0,ps=[]
   const anio=+(t.match(/ (1[5-9]\d\d|20\d\d) /)||[])[1]||0;if(anio)t=t.replace(` ${anio} `,' ')
-  for(const [n,c] of PA)if(t.includes(` ${n} `)){t=t.replaceAll(` ${n} `,' ');ps.push(...c)}
+  for(const [n,c] of PA)if(t.includes(` ${n} `)){const i=q0.indexOf(` ${n} `);t=t.replaceAll(` ${n} `,' ');ps.push(...c);if(c.length===1)pos[c[0]]??=i}
   // Gentilicios: «cuánto gana un mexicano»
   t=t.replace(/ (mexican|espanol|argentin|colombian|chilen|peruan|estadounidens|chin|japones|brasilen|venezolan|frances|aleman|italian|ecuatorian|bolivian|guatemaltec|cuban)(o|a|e|os|as|es)? /g,(m,g)=>{ps.push({mexican:'MX',espanol:'ES',argentin:'AR',colombian:'CO',chilen:'CL',peruan:'PE',estadounidens:'US',chin:'CN',japones:'JP',brasilen:'BR',venezolan:'VE',frances:'FR',aleman:'DE',italian:'IT',ecuatorian:'EC',bolivian:'BO',guatemaltec:'GT',cuban:'CU'}[g]);return ' '})
-  const asc=/\b(menos|menor|peor|mas baj[oa]s?)\b/.test(t)
+  const mapa=/ mapas? /.test(` ${N(q)} `),asc=/\b(menos|menor|peor|mas baj[oa]s?)\b/.test(t)
   let ws=t.trim().split(' ').filter(w=>w&&!VAC.has(w))
   // Un país mal escrito, solo si la palabra no es un tema conocido
   ws=ws.filter(w=>{if(w.length<5||FRE[raiz(w)])return true;const p=PA.find(([n])=>!n.includes(' ')&&n.length>3&&lejos(w,n,1)<=1);if(p)ps.push(...p[1]);return!p})
-  ps=[...new Set(ps)].slice(0,6)
+  ps=[...new Set(ps)].slice(0,6);if(ps.every(p=>pos[p]>=0))ps.sort((a,b)=>pos[a]-pos[b])
   const qs=[...new Set(ws.map(raiz))]
   let hit=[]
   if(qs.length)hit=DOC.map((d,i)=>{let s=0,k=0,u=0,mx=0
     for(const w of qs){let m=0,f=0;for(const [x,p] of d.m){const c=casa(w,x);if(c*p>m){m=c*p;f=FRE[x]}}mx=Math.max(mx,m);if(m){k++;s+=m*Math.log(1+T.length/f)}}
     for(const x of pal(d.t.t))if(qs.some(w=>casa(w,x)>=.55))u++
     return{t:d.t,k,s:s*(k/qs.length)+(u/d.n)*2+(PREF.has(d.t.s)&&mx>1.4?1.6:0)-i*.002}}).filter(x=>x.k/qs.length>=(qs.length>2?.6:.5)).sort((a,b)=>b.s-a.s)
-  return{ps,qs,asc,anio,temas:hit.slice(0,8).map(x=>x.t),resto:ws.join(' '),entera:hit.length&&hit[0].k===qs.length}
+  return{ps,qs,asc,anio,mapa,temas:hit.slice(0,8).map(x=>x.t),resto:ws.join(' '),entera:hit.length&&hit[0].k===qs.length}
 }
 
 // --- Datos de un tema ---
 const serie=(t,p)=>{const d=t.d[p];if(!d)return[];const o=[];for(let i=1;i<d.length;i++)if(d[i]!=null)o.push([d[0]+i-1,d[i]]);return o}
 const enlace=(t,ps)=>`https://ourworldindata.org/grapher/${t.s}?${t.q?t.q+'&':''}tab=chart&country=${(ps||[]).map(p=>B.iso[p]).join('~')}`
+const valor=(t,p,y)=>{const d=t.d[p],i=d?y-d[0]+1:0;return i>0?d[i]??null:null}
+const CUENTA=new WeakMap()
+const porAnio=t=>{let c=CUENTA.get(t.d);if(!c){c={};for(const p in t.d)if(p!=='W')for(const [y] of serie(t,p))c[y]=(c[y]||0)+1;CUENTA.set(t.d,c)}return c}
+const aniosDe=t=>{const c=porAnio(t),m=Math.max(...Object.values(c),0);return Object.keys(c).map(Number).filter(y=>c[y]>=Math.max(Math.min(3,m),m*.1)).sort((a,b)=>a-b)}
 function clasif(t,asc,anio){
-  const c={};for(const p in t.d)if(p!=='W')for(const [y] of serie(t,p))c[y]=(c[y]||0)+1
-  const max=Math.max(...Object.values(c),0);let y=Math.max(...Object.keys(c).filter(y=>c[y]>=max*.7).map(Number));if(anio&&c[anio])y=anio
-  const f=[];for(const p in t.d)if(p!=='W'){const d=t.d[p],v=d[y-d[0]+1];if(v!=null)f.push([p,v])}
+  const c=porAnio(t),max=Math.max(...Object.values(c),0);let y=Math.max(...Object.keys(c).filter(y=>c[y]>=max*.7).map(Number));if(anio&&c[anio])y=anio
+  const f=[];for(const p in t.d)if(p!=='W'){const v=valor(t,p,y);if(v!=null)f.push([p,v])}
   f.sort((a,b)=>asc?a[1]-b[1]:b[1]-a[1]);return{y,f}
 }
+const esP=t=>/%/.test(t.u),clave=t=>t.s+(t.q?'?'+t.q:'')
+const REG=B.mapa.r,DEREG={};for(const n in REG)for(const p of REG[n].split(' '))DEREG[p]=n
 const csvFilas=s=>{const o=[];let f=[],c='',q=false;for(let i=0;i<s.length;i++){const x=s[i];if(q){if(x==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===','){f.push(c);c=''}else if(x==='\n'){f.push(c.replace(/\r$/,''));o.push(f);f=[];c=''}else c+=x}if(c||f.length){f.push(c);o.push(f)}return o}
 // Algunas descargas repiten un valor antiguo en años posteriores y dan el año real en «__original_year»
 function leer(txt,h){const F=csvFilas(txt),o=F[0].indexOf(F[0][3]+'__original_year'),d={},Y=h||new Date().getFullYear();for(const r of F.slice(1)){const p=D3[r[1]],y=+String(o>0&&r[o]||r[2]).slice(0,4);if(!p||r[3]===''||!Number.isInteger(y)||y<1900||y>Y||isNaN(r[3]))continue;(d[p]??={})[y]=+r[3]}
@@ -123,39 +147,124 @@ const base=t=>`https://ourworldindata.org/grapher/${t.s}`
 const RED={ok:null}
 
 // --- Pantalla ---
-const COL=['var(--red)','var(--ink)','#3f7fbf','#b98a00','#7b5ea7','#4b8f5a']
+const COL=[0,1,2,3,4,5].map(i=>`var(--c${i})`),TONO=[0,1,2,3,4,5].map(i=>`var(--m${i})`)
+const SITIO='https://oswaldofentanesg.github.io/buscador-de-datos/'
 let Q='',V={},turno=0
 const HOYA=new Date().getFullYear()
+const MODOS={v:'Valor original',acum:'Cambio desde el primer año',anual:'Cambio contra el año anterior'}
+const VISTAS={graf:'Gráfica',mapa:'Mapa',tabla:'Todos los países',rel:'Relación con otro tema'}
+const cambio=(t,a,b)=>esP(t)?b-a:a>0?(b/a-1)*100:null
+const fcam=(t,v)=>(v>0?'+':'')+(Math.abs(v)>=1e6?big(v):num(Math.abs(v)>=100?Math.round(v):v))+(esP(t)?' puntos':' %')
+// Serie que se dibuja, según el rango de años y la medida elegidos
+function medir(){const {t,modo}=V,S=V.L.map(l=>({...l,d:l.d.filter(([y])=>(!V.desde||y>=V.desde)&&(!V.hasta||y<=V.hasta))})).filter(l=>l.d.length)
+  if(modo==='v'||!S.length)return S
+  const y0=Math.max(...S.map(l=>l.d[0][0])),comun=S.every(l=>l.d.some(x=>x[0]===y0))
+  return S.map(l=>{const b=(comun?l.d.find(x=>x[0]===y0):l.d[0])[1];return{...l,d:modo==='acum'?l.d.filter(x=>!comun||x[0]>=y0).map(([y,v])=>[y,cambio(t,b,v)]).filter(x=>x[1]!=null):l.d.slice(1).map(([y,v],i)=>[y,l.d[i][0]===y-1?cambio(t,l.d[i][1],v):null]).filter(x=>x[1]!=null)}}).filter(l=>l.d.length)}
+function resumen(l,r){const {t}=V,[a,b]=[l.d[0],l.d.at(-1)],c=l.d.length>1?cambio(t,a[1],b[1]):null,i=l.p==='W'?-1:r.f.findIndex(x=>x[0]===l.p),k=V.asc?r.f.length-1-i:i
+  return[c!=null?`${c>=0?'subió':'bajó'} ${fcam(t,Math.abs(c)).replace('+','')} entre ${a[0]} y ${b[0]}`:'',i>=0?`ocupa el lugar ${k+1} de ${r.f.length}, de mayor a menor, en ${r.y}`:''].filter(Boolean).join(' y ')}
+const opcion=(v,n,s)=>`<option value="${E(v)}"${String(v)===String(s)?' selected':''}>${E(n)}</option>`
+const porGrupo=(x,no)=>{const g={};T.forEach(t=>t!==no&&(g[t.g]??=[]).push(t));return Object.entries(g).map(([n,l])=>`<optgroup label="${E(n)}">${l.map(t=>opcion(clave(t),t.t,x)).join('')}</optgroup>`).join('')}
+const boton=(p,ex='')=>`<button class="link" style="padding:0;min-height:0;text-align:left;font-weight:inherit${ex}" data-pais="${p}">${E(NOM[p])}</button>`
+const deslizador=ys=>{V.ys=ys;let i=ys.indexOf(V.am);if(i<0){i=ys.findLastIndex(y=>y<=(V.am||clasif(V.t,false,V.anio).y));i=i<0?ys.length-1:i}V.am=ys[i];return ys.length>1?`<div class="anio"><button id="play" class="noemb">Reproducir</button><input type="range" id="am" min="0" max="${ys.length-1}" value="${i}" aria-label="Año" aria-valuetext="${V.am}"><b id="amv">${V.am}</b></div>`:`<div class="anio"><b id="amv">${V.am??''}</b></div>`}
 function verTema(){
-  const {t,ps,asc}=V,con=ps.filter(p=>serie(t,p).length),sin=ps.filter(p=>!con.includes(p)),L=con.map(p=>({p,n:NOM[p],d:serie(t,p)}))
-  const opc=Object.keys(t.d).filter(p=>!V.ps.includes(p)).sort((a,b)=>NOM[a].localeCompare(NOM[b],'es')).map(p=>`<option value="${p}">${E(NOM[p])}</option>`).join('')
-  const r=clasif(t,asc,V.anio),pos=con.filter(p=>p!=='W').map(p=>[p,r.f.findIndex(x=>x[0]===p)]),ver=r.f.slice(0,8),ex=pos.filter(([,i])=>i>=8).sort((a,b)=>a[1]-b[1])
-  const tr=([p,v],i)=>`<tr class="${con.includes(p)?'yo':''}"><td style="text-align:left;width:44px">${i+1}</td><th scope="row"><button class="link" style="padding:0;min-height:0;text-align:left;font-weight:inherit" data-pais="${p}">${E(NOM[p])}</button></th><td>${eje(v)}</td></tr>`
-  V.L=L
+  clearInterval(V.reloj)
+  const {t,ps,asc}=V,con=ps.filter(p=>serie(t,p).length),sin=ps.filter(p=>!con.includes(p)),L=con.map((p,i)=>({p,n:NOM[p],d:serie(t,p),c:COL[i],i}))
+  const opc=Object.keys(t.d).filter(p=>!V.ps.includes(p)).sort((a,b)=>NOM[a].localeCompare(NOM[b],'es')).map(p=>opcion(p,NOM[p])).join('')
+  const r=clasif(t,asc,V.anio);V.L=L
+  const cuerpo={graf:vGraf,mapa:vMapa,tabla:vTabla,rel:vRel}[V.vista](r)
   $('out').innerHTML=(V.nota?`<p class="soft">${E(V.nota)}</p>`:'')+`<section><header><h2>${E(t.t)}</h2><span class="soft">${E(t.u)}</span></header>
 ${V.anio&&!L.some(l=>l.d.some(x=>x[0]===V.anio))?`<p class="soft">La fuente no tiene datos de ${V.anio}. Muestro el año más reciente.</p>`:''}
 ${sin.length?`<p class="soft">La fuente no tiene datos de ${E(sin.map(p=>NOM[p]).join(', '))}.</p>`:''}
-<div class="top">${L.map((l,n)=>{const u=V.anio&&l.d.find(x=>x[0]===V.anio)||l.d.at(-1);return`<div><strong>${big(u[1])}</strong><i style="background:${COL[n]}"></i>${E(l.n)}, ${u[0]}${u[0]===HOYA?' (preliminar)':''}</div>`}).join('')}</div>
-<div class="row"><select id="mas" aria-label="Agregar país"><option value="">Agregar país…</option>${opc}</select>${con.length>1?con.map(p=>`<button data-pais="${p}">Quitar ${E(NOM[p])}</button>`).join(''):''}</div>
-<div class="two"><div>${L.length?'<div class="graf"><svg id="g" role="img" aria-label="Evolución por año"></svg><div id="tip"></div></div><details><summary>Ver todos los años</summary><div class="scroll"><table><thead><tr><th>Año</th>'+L.map(l=>`<th>${E(l.n)}</th>`).join('')+'</tr></thead><tbody>'+[...new Set(L.flatMap(l=>l.d.map(x=>x[0])))].sort((a,b)=>b-a).map(y=>`<tr><td>${y}</td>${L.map(l=>{const x=l.d.find(x=>x[0]===y);return`<td>${x?num(x[1]):''}</td>`}).join('')}</tr>`).join('')+'</tbody></table></div></details>':''}</div>
-<div>${r.f.length?`<h3>${asc?'Los más bajos':'Los más altos'} en ${r.y}</h3><table>${ver.map(tr).join('')}${ex.map(([,i])=>tr(r.f[i],i)).join('')}</table><p class="soft">${r.f.length} países con dato ese año. <button class="link" style="padding:0" id="gira">Ver ${asc?'los más altos':'los más bajos'}</button></p>`:''}</div></div>
-<div class="src"><p><b>Fuente original:</b> ${E(t.f)}</p><p class="soft">Procesado por Our World in Data. Serie actualizada el ${E(dia(t.a))}${t.n?`, próxima revisión hacia ${E(dia(t.n))}`:''}. <span id="estado">${V.estado}</span></p>
-<div class="row"><span>${A(enlace(t,con),"Comprobar en la fuente")}</span><button id="cita">Copiar cita</button><button id="csv">Descargar CSV</button><button id="json">Descargar JSON</button><button id="seguir">Seguir</button></div></div></section>
-${V.otros.length?`<div class="row"><span class="soft">También:</span>${V.otros.map(o=>`<button data-tema="${T.indexOf(o)}">${E(o.t)}</button>`).join('')}</div>`:''}`
-  grafica()
+<div class="top">${L.map(l=>{const u=V.anio&&l.d.find(x=>x[0]===V.anio)||l.d.at(-1);return`<div><strong>${big(u[1])}</strong><i style="background:${l.c}"></i>${E(l.n)}, ${u[0]}${u[0]===HOYA?' (preliminar)':''}</div>`}).join('')}</div>
+${L.slice(0,3).map(l=>{const s=resumen(l,r);return s?`<p class="noemb">${E(l.n)}: ${E(s)}.</p>`:''}).join('')}
+<div class="row noemb"><select id="mas" aria-label="Agregar país"><option value="">Agregar país…</option>${opc}</select>${con.length>1?con.map(p=>`<button data-pais="${p}">Quitar ${E(NOM[p])}</button>`).join(''):''}</div>
+<div class="tabs noemb" role="tablist" aria-label="Forma de ver el dato">${Object.entries(VISTAS).map(([k,n])=>`<button role="tab" aria-selected="${V.vista===k}" data-vista="${k}">${n}</button>`).join('')}</div>
+${cuerpo}
+<div class="src"><p><b>Fuente original:</b> ${E(t.f)}</p>${V.vista==='rel'&&V.rx?`<p><b>Fuente de «${E(V.rx.t)}»:</b> ${E(V.rx.f)}</p>`:''}<p class="soft">Procesado por Our World in Data. Serie actualizada el ${E(dia(t.a))}${t.n?`, próxima revisión hacia ${E(dia(t.n))}`:''}. <span id="estado">${V.estado}</span></p>
+<div class="row"><span>${EMB?A(liga(),'Ver en Buscador de Datos'):A(enlace(t,con),'Comprobar en la fuente')}</span>
+<details class="menu noemb"><summary>Compartir</summary><div>${navigator.share?'<button data-ac="enviar">Enviar por una app…</button>':''}<button data-ac="liga">Copiar enlace a esta vista</button>${A('https://wa.me/?text='+encodeURIComponent(t.t+' '+liga()),'WhatsApp')}<button data-ac="insertar">Copiar código para tu página web</button></div></details>
+<details class="menu noemb"><summary>Descargar</summary><div><button id="csv">Países elegidos, CSV</button><button id="json">Países elegidos, JSON</button><button data-ac="todo">Todos los países y años, CSV</button>${V.vista==='tabla'?'':'<button data-ac="png">Imagen PNG</button><button data-ac="svg">Imagen SVG</button>'}</div></details>
+<details class="menu noemb"><summary>Citar</summary><div><button id="cita">Copiar cita con enlace</button><button data-ac="bib">Copiar BibTeX</button></div></details>
+<button id="seguir" class="noemb">Seguir</button>${T.includes(t)?`<button class="noemb" data-base="${E(clave(t))}">${enBase(t)?'Quitar de mi base':'Agregar a mi base'}</button>`:''}</div></div></section>
+${V.otros.length&&!EMB?`<div class="row"><span class="soft">También:</span>${V.otros.map(o=>`<button data-tema="${T.indexOf(o)}">${E(o.t)}</button>`).join('')}</div>`:''}`
+  dibujar();marca();verBase()
 }
+const dibujar=()=>({graf:grafica,mapa:pintaMapa,rel:pintaRel}[V.vista]?.())
+
+// --- Vista: gráfica ---
+function vGraf(r){const {t,asc,L}=V,con=L.map(l=>l.p),pos=con.filter(p=>p!=='W').map(p=>[p,r.f.findIndex(x=>x[0]===p)]),ver=r.f.slice(0,8),ex=pos.filter(([,i])=>i>=8).sort((a,b)=>a[1]-b[1])
+  const tr=([p,v],i)=>`<tr class="${con.includes(p)?'yo':''}"><td style="text-align:left;width:44px">${i+1}</td><th scope="row">${boton(p)}</th><td>${eje(v)}</td></tr>`
+  const ys=[...new Set(L.flatMap(l=>l.d.map(x=>x[0])))].sort((a,b)=>a-b),S=medir(),ya=new Set(S.flatMap(l=>l.d.map(x=>x[0])))
+  const fv=v=>V.modo==='v'?num(v):fcam(t,v)
+  return`<div class="two"><div>${L.length?`${ys.length>1?`<div class="cont noemb"><label>Mostrar <select id="modo">${Object.entries(MODOS).map(([k,n])=>opcion(k,n,V.modo)).join('')}</select></label><label>Desde <select id="desde">${ys.slice(0,-1).map(y=>opcion(y,y,V.desde||ys[0])).join('')}</select></label><label>Hasta <select id="hasta">${ys.slice(1).map(y=>opcion(y,y,V.hasta||ys.at(-1))).join('')}</select></label></div>`:''}${V.modo==='v'?'':`<p class="soft">${MODOS[V.modo]}, en ${esP(t)?'puntos porcentuales':'porcentaje'}.</p>`}${S.length?`<div class="graf"><svg id="g" role="img" aria-label="Evolución por año"></svg><div id="tip"></div></div><details><summary>Ver todos los años</summary><div class="scroll"><table><thead><tr><th>Año</th>${S.map(l=>`<th>${E(l.n)}</th>`).join('')}</tr></thead><tbody>${[...ya].sort((a,b)=>b-a).map(y=>`<tr><td>${y}</td>${S.map(l=>{const x=l.d.find(x=>x[0]===y);return`<td>${x?fv(x[1]):''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></details>`:'<p>No hay datos suficientes para este cálculo. Elige otro rango o vuelve al valor original.</p>'}`:''}</div>
+<div class="noemb">${r.f.length?`<h3>${asc?'Los más bajos':'Los más altos'} en ${r.y}</h3><table>${ver.map(tr).join('')}${ex.map(([,i])=>tr(r.f[i],i)).join('')}</table><p class="soft">${r.f.length} países con dato ese año. <button class="link" style="padding:0" id="gira">Ver ${asc?'los más altos':'los más bajos'}</button></p>`:''}</div></div>`}
+function trazo(S,W,H){const all=S.flatMap(l=>l.d),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys)
+  if(V.modo!=='v'){y0=Math.min(y0,0);y1=Math.max(y1,0)}else if(y0>0&&y0/y1<.6)y0=0
+  if(x0===x1){x0--;x1++}if(y0===y1){y0-=1;y1+=1}
+  const fe=v=>V.modo==='v'?eje(v):eje(v)+(esP(V.t)?'':' %'),X=v=>84+(v-x0)/(x1-x0)*(W-100),Y=v=>12+(y1-v)/(y1-y0)*(H-44)
+  return{x0,x1,svg:marcas(y0,y1).map(v=>`<line x1="84" x2="${W-16}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="76" y="${Y(v)+4}" text-anchor="end">${fe(v)}</text>`).join('')+(y0<0&&y1>0?`<line x1="84" x2="${W-16}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--soft)"/>`:'')+`<text x="84" y="${H-6}">${x0}</text><text x="${W-16}" y="${H-6}" text-anchor="end">${x1}</text>`+S.map(l=>`<polyline fill="none" stroke="${l.c}" stroke-width="2.5" stroke-linejoin="round"${l.i===5?' stroke-dasharray="7 4"':''} points="${l.d.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/><circle r="4.5" fill="${l.c}" cx="${X(l.d.at(-1)[0])}" cy="${Y(l.d.at(-1)[1])}"/>`).join('')}}
+const globo=(h,x,W,y)=>{const t=$('tip');t.innerHTML=h;t.style.left=Math.max(0,Math.min(x+12,W-t.offsetWidth))+'px';t.style.top=(y??0)+'px'}
 function grafica(){const g=$('g');if(!g||!V.L?.length)return
-  const W=g.clientWidth||600,H=270,all=V.L.flatMap(l=>l.d),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys)
-  if(y0>0&&y0/y1<.6)y0=0;if(x0===x1){x0--;x1++}if(y0===y1){y0-=1;y1+=1}
-  const X=v=>84+(v-x0)/(x1-x0)*(W-100),Y=v=>12+(y1-v)/(y1-y0)*(H-44)
-  g.onpointermove=e=>{const b=g.getBoundingClientRect(),y=Math.round(x0+(e.clientX-b.left-84)/(W-100)*(x1-x0)),f=V.L.map(l=>[l.n,l.d.find(p=>p[0]===y)]).filter(x=>x[1]);const t=$('tip');t.innerHTML=f.length?`<b>${y}</b><br>`+f.map(([n,p])=>`${E(n)}: ${big(p[1])}`).join('<br>'):'';t.style.left=Math.max(0,Math.min(e.clientX-b.left+12,W-t.offsetWidth))+'px'}
+  const W=g.clientWidth||600,H=270,S=medir();if(!S.length)return;const {x0,x1,svg}=trazo(S,W,H)
+  g.onpointermove=e=>{const b=g.getBoundingClientRect(),y=Math.round(x0+(e.clientX-b.left-84)/(W-100)*(x1-x0)),f=S.map(l=>[l.n,l.d.find(p=>p[0]===y)]).filter(x=>x[1]);globo(f.length?`<b>${y}</b><br>`+f.map(([n,p])=>`${E(n)}: ${V.modo==='v'?big(p[1]):fcam(V.t,p[1])}`).join('<br>'):'',e.clientX-b.left,W)}
   g.onpointerleave=()=>$('tip').textContent=''
-  g.setAttribute('viewBox',`0 0 ${W} ${H}`)
-  g.innerHTML=[0,1,2,3].map(i=>y0+(y1-y0)*i/3).map(v=>`<line x1="84" x2="${W-16}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="76" y="${Y(v)+4}" text-anchor="end">${eje(v)}</text>`).join('')+`<text x="84" y="${H-6}">${x0}</text><text x="${W-16}" y="${H-6}" text-anchor="end">${x1}</text>`+V.L.map((l,n)=>`<polyline fill="none" stroke="${COL[n]}" stroke-width="2.5" stroke-linejoin="round" points="${l.d.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/><circle r="4.5" fill="${COL[n]}" cx="${X(l.d.at(-1)[0])}" cy="${Y(l.d.at(-1)[1])}"/>`).join('')}
+  g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=svg}
+
+// --- Vista: mapa ---
+// Seis grupos según los datos de los últimos 15 años, iguales para todos los años del mapa
+const CORTES=new WeakMap()
+function cortes(t){let c=CORTES.get(t.d);if(c)return c;const v=[],u=aniosDe(t).at(-1)-15;for(const p in t.d)if(p!=='W')for(const x of serie(t,p))if(x[0]>=u)v.push(x[1]);v.sort((a,b)=>a-b)
+  const lindo=x=>x?+x.toPrecision(2):0;c=[...new Set([1,2,3,4,5].map(i=>lindo(v[Math.floor(v.length*i/6)])))].filter(x=>x>v[0]);CORTES.set(t.d,c);return c}
+const grupo=(c,v)=>{const i=c.filter(x=>v>=x).length;return c.length===5?i:Math.round(i*5/Math.max(c.length,1))}
+const leyenda=c=>[...Array(c.length+1).keys()].map(i=>[TONO[c.length===5?i:Math.round(i*5/Math.max(c.length,1))],!c.length?'Con dato':i===0?`Menos de ${eje(c[0])}`:i===c.length?`${eje(c[i-1])} o más`:`${eje(c[i-1])} a ${eje(c[i])}`])
+const formas=(t,y,sel)=>{const c=cortes(t),f=p=>{const v=valor(t,p,y);return v==null?'':`style="fill:${TONO[grupo(c,v)]}"`},M=B.mapa,at=p=>`class="p${sel.includes(p)?' yo':''}"${p&&t.d[p]?` data-pais="${p}"`:''} data-c="${p}" ${f(p)}`,ord=o=>Object.entries(o).sort((a,b)=>sel.includes(a[0])-sel.includes(b[0]))
+  return ord(M.p).map(([p,d])=>`<path ${at(p)} d="${d}"/>`).join('')+ord(M.c).filter(([p])=>t.d[p]).map(([p,[x,y]])=>`<circle ${at(p)} cx="${x}" cy="${y}" r="34"/>`).join('')}
+function vMapa(){const {t}=V;return`${deslizador(aniosDe(t))}<div class="graf desl"><svg id="m" role="img" aria-label="Mapa mundial por país" viewBox="0 0 ${B.mapa.w} ${B.mapa.h}"></svg><div id="tip"></div></div><div class="ley">${leyenda(cortes(t)).map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}<span><i style="background:var(--bg)"></i>Sin dato</span></div><p class="soft"><span id="mn"></span> Toca un país para agregarlo a la comparación. Las fronteras son ilustrativas.</p>`}
+function pintaMapa(){const m=$('m');if(!m)return;const sel=V.L.map(l=>l.p);if(!m.innerHTML)m.innerHTML=formas(V.t,V.am,sel)
+  else{const c=cortes(V.t);for(const e of m.children){const v=valor(V.t,e.dataset.c,V.am);e.style.fill=v==null?'':TONO[grupo(c,v)]}}
+  $('mn').textContent=`${num(porAnio(V.t)[V.am]||0)} países con dato en ${V.am}.`
+  m.onpointermove=e=>{const p=e.target.dataset?.c,b=m.getBoundingClientRect();if(!p||!NOM[p])return $('tip').textContent='';const v=valor(V.t,p,V.am);globo(`<b>${E(NOM[p])}</b><br>${v==null?'Sin dato':big(v)} (${V.am})`,e.clientX-b.left,b.width,Math.max(0,e.clientY-b.top-58))}
+  m.onpointerleave=()=>$('tip').textContent=''}
+
+// --- Vista: todos los países ---
+function vTabla(){const {t,asc,L}=V,ds=deslizador(aniosDe(t)),r=clasif(t,asc,V.am),con=L.map(l=>l.p),f=r.f.map(([p,v],i)=>[p,v,asc?r.f.length-i:i+1]).filter(([p])=>!V.reg||DEREG[p]===V.reg)
+  return`${ds}<div class="cont"><label>Región <select id="reg">${opcion('','Todo el mundo',V.reg)}${Object.keys(REG).map(n=>opcion(n,n,V.reg)).join('')}</select></label><button id="gira">${asc?'Ordenar de mayor a menor':'Ordenar de menor a mayor'}</button><span class="soft">${f.length} países con dato</span></div><div class="scroll" id="tabla"><table><thead><tr><th>Lugar</th><th>País</th><th>Valor</th><th>Cambio en 10 años</th></tr></thead><tbody>${f.map(([p,v,i])=>{const a=valor(t,p,V.am-10),c=a==null?null:cambio(t,a,v);return`<tr class="${con.includes(p)?'yo':''}"><td>${i}</td><th scope="row">${boton(p)}</th><td>${num(v)}</td><td>${c==null?'':fcam(t,c)}</td></tr>`}).join('')}</tbody></table></div>`}
+
+// --- Vista: relación entre dos temas ---
+const cerca=(t,p,y)=>{for(let k=0;k<=5;k++){const v=valor(t,p,y-k);if(v!=null)return[y-k,v]}return null}
+function parejas(){const {t,rx}=V,o=[];for(const p in t.d){if(p==='W'||!rx.d[p]||V.reg&&DEREG[p]!==V.reg)continue;const b=cerca(t,p,V.am),a=cerca(rx,p,V.am);if(a&&b)o.push({p,x:a[1],y:b[1],ax:a[0],ay:b[0]})}return o}
+const esLog=v=>{const a=Math.min(...v),b=Math.max(...v);return a>0&&b/a>100}
+const marcas=(a,b,log)=>{if(log){const o=[];for(let k=Math.floor(Math.log10(a));k<=Math.ceil(Math.log10(b));k++)for(const m of [1,2,5]){const v=m*10**k;if(v>=a&&v<=b)o.push(v)}return o.length>5?o.filter(v=>/^1/.test(v.toExponential())):o}
+  const s=(b-a)/4,e=10**Math.floor(Math.log10(s)),p=[1,2,5,10].find(m=>m*e>=s)*e,o=[];for(let v=Math.ceil(a/p)*p;v<=b+p*1e-9;v+=p)o.push(+v.toPrecision(12));return o}
+function nube(P,W,H){const lx=esLog(P.map(p=>p.x)),ly=esLog(P.map(p=>p.y)),fx=v=>lx?Math.log10(v):v,fy=v=>ly?Math.log10(v):v,lim=(k,f)=>{const v=P.map(p=>f(p[k])),a=Math.min(...v),b=Math.max(...v),m=(b-a||1)*.04;return[a-m,b+m]},[x0,x1]=lim('x',fx),[y0,y1]=lim('y',fy)
+  const X=v=>84+(fx(v)-x0)/(x1-x0)*(W-104),Y=v=>30+(y1-fy(v))/(y1-y0)*(H-90),inv=(v,l)=>l?10**v:v,sel=V.L.map(l=>l.p)
+  const n=P.length,mx=P.reduce((s,p)=>s+fx(p.x),0)/n,my=P.reduce((s,p)=>s+fy(p.y),0)/n;let a=0,b=0,c=0;for(const p of P){const u=fx(p.x)-mx,v=fy(p.y)-my;a+=u*v;b+=u*u;c+=v*v}
+  const nota=(t,l)=>`${t.t}${t.u?', '+t.u:''}${l?' (escala logarítmica)':''}`,corta=(s,w)=>s.length*7>w?s.slice(0,Math.floor(w/7)-1)+'…':s
+  const pt=p=>{const i=sel.indexOf(p.p);return`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${i<0?4.5:7}" fill="${i<0?'var(--soft)':COL[i]}" fill-opacity="${i<0?.55:1}" stroke="var(--panel)" stroke-width="${i<0?1:2}"/>`}
+  let yb=-99,xb=0;const rot=P.filter(p=>sel.includes(p.p)).sort((a,b)=>Y(a.y)-Y(b.y)).map(p=>{const x=X(p.x),d=x>W-150;let y=Y(p.y)+4;if(y<yb+15&&Math.abs(x-xb)<120)y=yb+15;yb=y;xb=x;return`<text x="${x+(d?-11:11)}" y="${y}" text-anchor="${d?'end':'start'}" style="fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--panel);stroke-width:4px">${E(NOM[p.p])}</text>`}).join('')
+  return{r:b&&c?a/Math.sqrt(b*c):0,X,Y,lx,ly,svg:marcas(inv(y0,ly),inv(y1,ly),ly).map(v=>`<line x1="84" x2="${W-20}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="76" y="${Y(v)+4}" text-anchor="end">${eje(v)}</text>`).join('')+marcas(inv(x0,lx),inv(x1,lx),lx).map(v=>`<line y1="30" y2="${H-60}" x1="${X(v)}" x2="${X(v)}" stroke="var(--line)"/><text x="${X(v)}" y="${H-40}" text-anchor="middle">${eje(v)}</text>`).join('')+`<text x="8" y="16" style="fill:var(--ink)">${E(corta(nota(V.t,ly),W-16))}</text><text x="${W-20}" y="${H-12}" text-anchor="end" style="fill:var(--ink)">${E(corta(nota(V.rx,lx),W-30))}</text>`+[...P].sort((a,b)=>sel.includes(a.p)-sel.includes(b.p)).map(pt).join('')+rot}}
+function vRel(){const {t}=V,def=['gdp-per-capita-worldbank','life-expectancy'];V.rx=T.find(x=>clave(x)===V.x&&x!==t)||T.find(x=>x.s===def[0]&&x!==t)||T.find(x=>x.s===def[1]);V.x=clave(V.rx)
+  const a=aniosDe(t),b=aniosDe(V.rx),lo=Math.max(a[0],b[0]),hi=Math.min(a.at(-1),b.at(-1));if(!V.am)V.am=Math.min(clasif(t,false,V.anio).y,clasif(V.rx).y)
+  const ys=[];for(let y=lo;y<=hi;y++)ys.push(y)
+  return`<div class="cont noemb"><label>Comparar con <select id="x" style="width:min(100%,330px)">${porGrupo(V.x,t)}</select></label><label>Región <select id="reg">${opcion('','Todo el mundo',V.reg)}${Object.keys(REG).map(n=>opcion(n,n,V.reg)).join('')}</select></label></div>${ys.length?`${deslizador(ys)}<div class="graf"><svg id="r" role="img" aria-label="Relación entre dos temas, un punto por país"></svg><div id="tip"></div></div><p id="rn"></p><p class="soft">Cada punto es un país con su dato más reciente hasta el año elegido, de no más de 5 años antes. Que dos datos se muevan juntos no prueba que uno cause el otro.</p>`:'<p>Estos dos temas no tienen años en común. Elige otro.</p>'}`}
+function pintaRel(){const g=$('r');if(!g)return;const W=g.clientWidth||700,H=g.clientHeight||440,P=parejas();g.setAttribute('viewBox',`0 0 ${W} ${H}`)
+  if(P.length<3){g.innerHTML='';$('rn').textContent='Hay menos de 3 países con los dos datos en ese año.';return}
+  const n=nube(P,W,H),a=Math.abs(n.r);g.innerHTML=n.svg
+  $('rn').textContent=P.length<10?`${P.length} países; son muy pocos para medir la relación.`:`${a<.2?'No se ve una relación clara':`Relación ${a<.4?'débil':a<.7?'moderada':'fuerte'}: ${n.r>0?'donde uno es más alto, el otro también suele serlo':'donde uno es más alto, el otro suele ser más bajo'}`}. Correlación ${n.r.toFixed(2)} con ${P.length} países.`
+  g.onpointermove=e=>{const b=g.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let m=null,d=900;for(const p of P){const q=(n.X(p.x)-x)**2+(n.Y(p.y)-y)**2;if(q<d){d=q;m=p}}m?globo(`<b>${E(NOM[m.p])}</b><br>${E(V.t.t)}: ${big(m.y)} (${m.ay})<br>${E(V.rx.t)}: ${big(m.x)} (${m.ax})`,x,W,Math.max(0,y-78)):$('tip').textContent=''}
+  g.onpointerleave=()=>$('tip').textContent=''}
+
+// --- Enlace a la vista exacta ---
+const EMB=/[#&]embed=1/.test(location.hash);if(EMB)document.body.classList.add('emb')
+function estadoUrl(){const h=new URLSearchParams();if(Q)h.set('q',Q);const s={t:clave(V.t),p:V.ps.join(','),v:V.vista==='graf'?'':V.vista,a:V.vista==='graf'?V.anio:V.am,m:V.modo==='v'?'':V.modo,d:V.desde,h:V.hasta,x:V.vista==='rel'?V.x:'',r:V.reg};for(const k in s)if(s[k])h.set(k,s[k]);return h.toString()}
+const liga=()=>SITIO+'#'+estadoUrl()
+const marca=()=>{try{history.replaceState(null,'','#'+estadoUrl()+(EMB?'&embed=1':''))}catch{}}
 const PERFIL=['population','gdp-per-capita-worldbank','life-expectancy','inflation-of-consumer-prices','unemployment-rate','share-of-population-in-extreme-poverty','homicide-rate-unodc','co-emissions-per-capita','share-of-individuals-using-the-internet','mean-years-of-schooling-long-run']
-function perfil(ps){const Ts=PERFIL.map(s=>T.find(t=>t.s===s)).filter(Boolean)
-  $('out').innerHTML=`<section><header><h2>${E(ps.map(p=>NOM[p]).join(', '))}</h2><span class="soft">Datos clave. Elige uno para ver su historia y su fuente.</span></header><div class="scroll" style="max-height:none"><table><thead><tr><th>Dato</th>${ps.map(p=>`<th>${E(NOM[p])}</th>`).join('')}</tr></thead><tbody>${Ts.map(t=>`<tr><td><button class="link" style="padding:0;white-space:normal" data-tema="${T.indexOf(t)}">${E(t.t)}</button><br><span class="soft">${E(t.u)}</span></td>${ps.map(p=>{const u=serie(t,p).at(-1);return`<td>${u?`<b>${eje(u[1])}</b> <span class="soft">${u[0]}</span>`:'sin dato'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>`}
-function mostrar(t,ps,extra={}){$('voz').textContent=t.t;V={t,ps:ps.length?ps:['W'],otros:[],asc:false,estado:`Copia guardada el ${dia(B.fecha)}.`,...extra}
+const filaPerfil=ps=>t=>{const una=ps.length===1&&ps[0]!=='W',r=una&&clasif(t),i=una?r.f.findIndex(x=>x[0]===ps[0]):-1;return`<tr><td><button class="link" style="padding:0;white-space:normal" data-tema="${T.indexOf(t)}">${E(t.t)}</button><br><span class="soft">${E(t.u)}</span></td>${ps.map(p=>{const u=serie(t,p).at(-1);return`<td>${u?`<b>${eje(u[1])}</b> <span class="soft">${u[0]}</span>`:'sin dato'}</td>`}).join('')}${una?`<td>${i<0?'':`${i+1} de ${r.f.length} <span class="soft">${r.y}</span>`}</td>`:''}</tr>`}
+function perfil(ps,todo){const una=ps.length===1&&ps[0]!=='W',cab=n=>`<thead><tr><th>${n}</th>${ps.map(p=>`<th>${E(NOM[p])}</th>`).join('')}${una?'<th>Lugar mundial, de mayor a menor</th>':''}</tr></thead>`,g={};T.forEach(t=>(g[t.g]??=[]).push(t));PF=ps
+  $('out').innerHTML=`<section><header><h2>${E(ps.map(p=>NOM[p]).join(', '))}</h2><span class="soft">${todo?`Los ${T.length} temas.`:'Datos clave.'} Elige uno para ver su historia y su fuente.</span></header>${todo?Object.entries(g).map(([n,l])=>`<details open><summary>${E(n)}</summary><div class="scroll" style="max-height:none"><table>${cab('Dato')}<tbody>${l.map(filaPerfil(ps)).join('')}</tbody></table></div></details>`).join(''):`<div class="scroll" style="max-height:none"><table>${cab('Dato')}<tbody>${PERFIL.map(s=>T.find(t=>t.s===s)).filter(Boolean).map(filaPerfil(ps)).join('')}</tbody></table></div><div class="row"><button data-ac="perfil">Ver los ${T.length} temas</button></div>`}</section>`}
+let PF=[]
+function mostrar(t,ps,extra={}){$('voz').textContent=t.t;V={t,ps:ps.length?ps:['W'],otros:[],asc:false,vista:'graf',modo:'v',am:0,desde:0,hasta:0,x:'',reg:'',estado:`Copia guardada el ${dia(B.fecha)}.`,...extra}
   if(!ps.length&&!t.d.W)V.ps=[]
   verTema();refrescar(V)}
 function cambiaPais(){V.estado=V.t.vivo?'Consultado en vivo.':`Copia guardada el ${dia(B.fecha)}.`;verTema();refrescar(V)}
@@ -166,7 +275,7 @@ async function refrescar(v){const pedidos=v.ps.join();if(v.t.vivo){v.estado='Con
   try{
     const [m,x]=await Promise.all([pedir(`${base(v.t)}.metadata.json?${v.t.q}`),pedir(urlCsv(v.t,v.ps),true)])
     const d=leer(x,v.t.h);if(v.t.s==='covid'&&pedidos!==v.ps.join())return;if(!Object.keys(d).length)return
-    const col=Object.values(m.columns)[0];Object.assign(v.t.d,d);v.t.a=col.lastUpdated;v.t.n=col.nextUpdate||'';v.t.f=m.chart.citation||col.citationShort||v.t.f;v.t.c=col.citationLong
+    const col=Object.values(m.columns)[0];v.t.d={...v.t.d,...d};v.t.a=col.lastUpdated;v.t.n=col.nextUpdate||'';v.t.f=m.chart.citation||col.citationShort||v.t.f;v.t.c=col.citationLong
     v.estado=`Comprobado en vivo a las ${new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false})}.`;v.t.hora=v.estado;if(e())verTema()
   }catch{if(e()){v.estado=`Copia guardada el ${dia(B.fecha)}; ahora no se pudo consultar en vivo.`;$('estado').textContent=v.estado}}}
 
@@ -174,31 +283,51 @@ async function refrescar(v){const pedidos=v.ps.join();if(v.t.vivo){v.estado='Con
 const OFI=['IMF','WB','OECD','ILO','WHO','Eurostat','ECB','BIS','FAO','UNDATA','UNESCO','UNCTAD','WTO','INEGI','FED','BLS','BEA','INE-SPAIN','INDEC','BCB','INSEE','DESTATIS','ONS','STATCAN','EIA']
 const falla=e=>`<p>No respondió${e instanceof TypeError?'':' ('+E(e.name==='TimeoutError'?'tardó demasiado':e.message)+')'}. Vuelve a buscar en un momento.</p>`
 async function vivo(q,en){const t=turno,caja=(id,h,s)=>`<section><header><h2>${h}</h2><span class="soft">${s}</span></header><div id="${id}"><p class="soft">Consultando…</p></div></section>`
-  $('vivo').innerHTML=caja('v1','Más indicadores','Our World in Data: ONU, OMS, Banco Mundial, FMI y otros. Títulos en inglés.')+caja('v2','Estadísticas oficiales','DBnomics: 94 proveedores, entre ellos FMI, OCDE, Eurostat, OIT e INEGI')+caja('v3','Estudios científicos','OpenAlex: artículos no retractados')
+  $('vivo').innerHTML=caja('v1','Más indicadores','Our World in Data: ONU, OMS, Banco Mundial, FMI y otros. Títulos en inglés.')+caja('v2','Estadísticas oficiales','DBnomics: 94 proveedores, entre ellos FMI, OCDE, Eurostat, OIT e INEGI')+caja('v4','Bases de datos para descargar','Archivos con revisión propia: ICPSR, Dryad, PANGAEA, GESIS, UK Data Archive, NOAA, USGS y EDI. Títulos en inglés.')+caja('v3','Estudios científicos','OpenAlex: artículos no retractados')
+  ARCH={q,en};$('v4').insertAdjacentHTML('beforebegin',`<div class="cont"><label>Publicados <select id="fa">${[[0,'en cualquier fecha'],[3,'en los últimos 3 años'],[10,'en los últimos 10 años']].map(([v,n])=>opcion(v,n,FIL.a)).join('')}</select></label><label><input type="checkbox" id="fl"${FIL.l?' checked':''}> Solo estudios de acceso libre</label></div>`)
   const pon=(id,h)=>{if(t===turno&&$(id))$(id).innerHTML=h}
   const f1=pedir('https://ourworldindata.org/api/search?type=charts&hitsPerPage=12&q='+encodeURIComponent(en)).then(j=>{V1=(j.results||[]).filter(x=>x.type==='chart'&&!T.some(t=>t.s===x.slug&&t.q===String(x.queryParams||'').replace(/^\?/,''))).slice(0,8);pon('v1',V1.map((x,i)=>`<article><button class="link" style="padding:0;font-weight:700" data-owid="${i}">${E(x.title)}</button><p class="soft">${E(x.source)}</p></article>`).join('')||'<p class="soft">Sin más indicadores para esta búsqueda.</p>')})
   const f2=pedir('https://api.db.nomics.world/v22/search?limit=40&q='+encodeURIComponent(en)).then(j=>{const d=(j.results?.docs||[]).filter(x=>!/deprecated|discontinued|\d{4}-\d\d release/i.test(x.name||'')).sort((a,b)=>String(b.indexed_at).localeCompare(a.indexed_at)*(a.provider_code===b.provider_code&&a.name===b.name)).filter((x,i,l)=>l.findIndex(y=>y.provider_code===x.provider_code&&y.name===x.name)===i),o=x=>{const i=OFI.indexOf(x.provider_code);return i<0?99:i};V2=d.map((x,i)=>[x,i]).sort((a,b)=>(o(a[0])===99)-(o(b[0])===99)||a[1]-b[1]).slice(0,6).map(x=>x[0]);pon('v2',V2.map((x,i)=>`<article><h3>${A(`https://db.nomics.world/${encodeURIComponent(x.provider_code)}/${encodeURIComponent(x.code)}`,x.name||x.code)}</h3><p class="soft">${E(x.provider_name)}. ${num(x.nb_series)} series, actualizado el ${E(dia(x.indexed_at))}</p><button class="link" style="padding:0" data-db="${i}">Ver series</button><div></div></article>`).join('')||'<p class="soft">Sin estadísticas para esta búsqueda.</p>')})
-  const f3=pedir('https://api.openalex.org/works?per-page=8&filter=type:article|review,is_retracted:false&select=id,doi,title,publication_year,cited_by_count,primary_location,authorships&search='+encodeURIComponent(q)).then(j=>pon('v3',(j.results||[]).filter(x=>x.title).map(x=>`<article><h3>${A(x.doi||x.id,limpio(x.title))}</h3><p class="soft">${E([(x.authorships||[]).slice(0,3).map(a=>a.author?.display_name).filter(Boolean).join(', ')+(x.authorships?.length>3?' y otros':''),x.primary_location?.source?.display_name,x.publication_year].filter(Boolean).join('. '))}. Citado ${num(x.cited_by_count)} ${x.cited_by_count===1?'vez':'veces'}.</p></article>`).join('')||'<p class="soft">Sin estudios para esta búsqueda.</p>'))
-  const r=await Promise.allSettled([f1,f2,f3]);if(t!==turno)return
+  const [f3,f4]=academia(pon)
+  const r=await Promise.allSettled([f1,f2,f3,f4]);if(t!==turno)return
   if(r.every(x=>x.status==='rejected'&&x.reason instanceof TypeError))$('vivo').innerHTML='<section>'+(self.claude?'<h3>Aquí se ven solo los temas incluidos</h3><p>Para ver también más indicadores, estadísticas oficiales y estudios, descarga el archivo y ábrelo en Safari o Chrome con internet.</p>':'<h3>Sin conexión con las fuentes en vivo</h3><p>Los temas incluidos funcionan igual. Revisa tu internet y vuelve a buscar para ver más indicadores, estadísticas oficiales y estudios.</p>')+'</section>'
-  else r.forEach((x,i)=>{if(x.status==='rejected')pon('v'+(i+1),falla(x.reason))})
+  else r.forEach((x,i)=>{if(x.status==='rejected')pon(['v1','v2','v3','v4'][i],falla(x.reason))})
 }
-let V1=[],V2=[]
+let V1=[],V2=[],ARCH={},FIL={a:0,l:false}
+const ARCHIVOS='S4363604084|S7407051161|S4377196879|S7407052364|S7407051518|S7407050798|S7407050749|S7407052267|S7407053212|S7407051177'
+const autores=x=>(x.authorships||[]).slice(0,3).map(a=>a.author?.display_name).filter(Boolean).join(', ')+(x.authorships?.length>3?' y otros':'')
+// openICPSR acepta archivos sin revisar: de ahí solo se muestran los que acompañan a un artículo
+const revisada=x=>!/10\.3886\/e\d/i.test(x.doi||'')||/^(replication data|data and code) for/i.test(x.title||'')
+function academia(pon){const desde=FIL.a?`,from_publication_date:${HOYA-FIL.a}-01-01`:'',U='https://api.openalex.org/works?select=id,doi,title,publication_year,cited_by_count,primary_location,authorships'
+  const est=pedir(`${U}&per-page=8&filter=type:article|review,is_retracted:false${desde}${FIL.l?',is_oa:true':''}&search=${encodeURIComponent(ARCH.q)}`).then(j=>pon('v3',(j.results||[]).filter(x=>x.title).map(x=>`<article><h3>${A(x.doi||x.id,limpio(x.title))}</h3><p class="soft">${E([autores(x),x.primary_location?.source?.display_name,x.publication_year].filter(Boolean).join('. '))}. Citado ${num(x.cited_by_count)} ${x.cited_by_count===1?'vez':'veces'}.</p></article>`).join('')||'<p class="soft">Sin estudios para esta búsqueda.</p>'))
+  const corto=ARCH.en.replace(/\([^)]*\)/g,' ').replace(/\b(share|number|total|annual|rate|rates|per|capita|people|population|living|in|of|the|by|and|that|is|are|with|to|for|from|average|estimated)\b/gi,' ').replace(/[^\p{L}\d-]+/gu,' ').trim().split(' ').slice(0,3).join(' ')||ARCH.en,pais=entender(ARCH.q).ps.find(p=>p!=='W'),en=pais?new Intl.DisplayNames('en',{type:'region'}).of(pais):''
+  const pide=q=>pedir(`${U}&per-page=25&filter=type:dataset,primary_location.source.id:${ARCHIVOS}${desde}&search=${encodeURIComponent(q)}`).then(j=>(j.results||[]).filter(x=>x.title&&x.doi&&revisada(x)).filter((x,i,l)=>l.findIndex(y=>y.title===x.title)===i))
+  const bas=(async()=>{let l=en?await pide(corto+' '+en):[],n=l.length;if(n<8)l=[...l,...(await pide(corto)).filter(x=>!l.some(y=>y.title===x.title))]
+    pon('v4',l.slice(0,8).map(x=>`<article><h3>${A(x.doi,limpio(x.title))}</h3><p class="soft">${E([autores(x),x.primary_location?.source?.display_name.replace(/ \(Alfred.*/,''),x.publication_year].filter(Boolean).join('. '))}.</p></article>`).join('')||'<p class="soft">Sin bases de datos para esta búsqueda en estos archivos.</p>')})()
+  return[est,bas]}
 const limpio=t=>new DOMParser().parseFromString(String(t||'').replace(/<[^>]+>/g,''),'text/html').body.textContent.trim()
 function buscar(q){
   q=q.trim().slice(0,200);if(!q)return;turno++;Q=q;$('q').value=q
   const r=entender(q);try{history.replaceState(null,'','#q='+encodeURIComponent(q))}catch{}
-  if(r.temas.length)mostrar(r.temas[0],r.ps,{otros:r.temas.slice(1,7),asc:r.asc,anio:r.anio,nota:r.entera?'':'No hay un tema exacto para toda tu búsqueda. Esto es lo más cercano.'})
+  if(r.temas.length)mostrar(r.temas[0],r.ps,{otros:r.temas.slice(1,7),asc:r.asc,anio:r.anio,am:r.mapa?r.anio:0,vista:r.mapa?'mapa':'graf',nota:r.entera?'':'No hay un tema exacto para toda tu búsqueda. Esto es lo más cercano.'})
   else if(r.ps.length&&!r.qs.length){V={};perfil(r.ps)}
   else{V={};$('out').innerHTML=`<section><h3>No encontré «${E(r.resto||q)}» entre los ${T.length} temas principales</h3><p>Abajo están los resultados en vivo de las demás fuentes. También puedes elegir un tema:</p><div class="row">${PERFIL.map(s=>T.findIndex(t=>t.s===s)).filter(i=>i>=0).map(i=>`<button data-tema="${i}">${E(T[i].t)}</button>`).join('')}</div></section>`}
   if(!r.temas.length&&r.ps.length&&!r.qs.length){$('vivo').innerHTML='';return}
   const en=r.temas.length&&r.entera?r.temas[0].e:r.resto||q
   vivo(q,en)
 }
-async function abrirOwid(x,b){b.disabled=true;const t=turno;try{const u='https://ourworldindata.org/grapher/'+x.slug,qp=String(x.queryParams||'').replace(/^\?/,'')
-    const [m,c]=await Promise.all([pedir(`${u}.metadata.json?${qp}`),pedir(`${u}.csv?${qp?qp+'&':''}csvType=full&useColumnShortNames=true`,true)]);if(t!==turno)return
+// Abre un enlace compartido con su tema, países, vista y año
+async function abrir(h){if(!h?.t)return buscar(h?.q||'población México')
+  const n=k=>+h[k]||0,ex={vista:VISTAS[h.v]?h.v:'graf',modo:MODOS[h.m]?h.m:'v',am:n('a'),anio:h.v?0:n('a'),desde:n('d'),hasta:n('h'),x:h.x||'',reg:REG[h.r]?h.r:''},ps=(h.p||'').split(',').filter(p=>NOM[p]).slice(0,6);turno++
+  let t=T.find(t=>clave(t)===h.t);Q=(h.q||t?.t||'').slice(0,200);$('q').value=Q
+  if(!t&&/^[\w-]+(\?[\w=&~.%+ -]*)?$/.test(h.t)){const [slug,qp='']=h.t.split('?');$('out').innerHTML='<section><p>Consultando la fuente…</p></section>';try{t=await traeOwid({slug,queryParams:qp,title:slug,source:''});ex.estado='Consultado en vivo.'}catch{}}
+  if(!t)return buscar(Q||'población México')
+  mostrar(t,ps,{...ex,otros:entender(Q).temas.filter(x=>x!==t).slice(0,6)});if(!EMB)vivo(Q,t.e)}
+async function traeOwid(x){const u='https://ourworldindata.org/grapher/'+x.slug,qp=String(x.queryParams||'').replace(/^\?/,''),[m,c]=await Promise.all([pedir(`${u}.metadata.json?${qp}`),pedir(`${u}.csv?${qp?qp+'&':''}csvType=full&useColumnShortNames=true`,true)])
     const d=leer(c),k=Object.values(m.columns)[0];if(!Object.keys(d).length||!k)throw 0
-    const ps=entender(Q).ps;mostrar({s:x.slug,q:qp,t:m.chart.title||k.titleShort||x.title,k:'',e:x.title,u:k.unit||'',f:m.chart.citation||k.citationShort||x.source,c:k.citationLong,a:k.lastUpdated,n:k.nextUpdate||'',d,vivo:true},ps,{estado:'Consultado en vivo.'});$('out').scrollIntoView()
+    return{s:x.slug,q:qp,t:m.chart.title||k.titleShort||x.title,k:'',e:m.chart.title||x.title,u:k.unit||'',f:m.chart.citation||k.citationShort||x.source,c:k.citationLong,a:k.lastUpdated,n:k.nextUpdate||'',d,vivo:true}}
+async function abrirOwid(x,b){b.disabled=true;const t=turno;try{const o=await traeOwid(x);if(t!==turno)return
+    mostrar(o,entender(Q).ps,{estado:'Consultado en vivo.'});$('out').scrollIntoView()
   }catch{b.disabled=false;say('Ese indicador solo se puede ver en la fuente');b.insertAdjacentHTML('afterend',' '+A('https://ourworldindata.org/grapher/'+x.slug,'Abrir en la fuente'))}}
 // Solo muestra periodos ya cerrados cuando se publicó la serie: los posteriores son pronósticos
 async function abrirDb(x,b){const c=b.nextElementSibling;b.disabled=true;c.innerHTML='<p class="soft">Consultando…</p>';try{const p=entender(Q).ps.find(p=>p!=='W'),en=p?new Intl.DisplayNames('en',{type:'region'}).of(p):'',u=`https://api.db.nomics.world/v22/series/${encodeURIComponent(x.provider_code)}/${encodeURIComponent(x.code)}?limit=8&observations=1&q=`
@@ -210,9 +339,44 @@ async function abrirDb(x,b){const c=b.nextElementSibling;b.disabled=true;c.inner
 let DL=null;self.claude?.use?.('downloads').then(d=>DL=d,()=>{})
 const filas=()=>V.L.flatMap(l=>l.d.map(([y,v])=>({dato:V.t.t,pais:l.n,codigo:B.iso[l.p].replace('OWID_',''),anio:y,valor:v,unidad:V.t.u,fuente:V.t.f,serie_actualizada:V.t.a,enlace:enlace(V.t,[l.p]),estado:V.estado})))
 const celda=v=>{let s=String(v??'');if(typeof v!=='number'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return`"${s.replace(/"/g,'""')}"`}
+const archivo=(ex='')=>N(V.t.t+' '+(ex||V.L.slice(0,3).map(l=>l.n).join(' '))).replace(/ /g,'-')
+async function guarda(nom,b,ok){try{if(DL)await DL.save({filename:nom,data:b});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}say(ok)}catch{say('No se pudo descargar')}}
+const csvDe=(cab,fs)=>new Blob(['\ufeff'+cab.map(celda).join(',')+'\r\n',...fs.map(f=>f.map(celda).join(',')+'\r\n')],{type:'text/csv'})
 async function exportar(ext){const f=V.L?filas():[];if(!f.length)return say('No hay datos que descargar')
-  const txt=ext==='json'?JSON.stringify(f,null,2):'\ufeff'+[Object.keys(f[0]).join(','),...f.map(r=>Object.values(r).map(celda).join(','))].join('\r\n'),nom=N(V.t.t+' '+V.L.slice(0,3).map(l=>l.n).join(' ')).replace(/ /g,'-')+'.'+ext,b=new Blob([txt],{type:ext==='json'?'application/json':'text/csv'})
-  try{if(DL)await DL.save({filename:nom,data:b});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}say(`${num(f.length)} filas listas`)}catch{say('No se pudo descargar')}}
+  await guarda(archivo()+'.'+ext,ext==='json'?new Blob([JSON.stringify(f,null,2)],{type:'application/json'}):csvDe(Object.keys(f[0]),f.map(Object.values)),`${num(f.length)} filas listas`)}
+const cod=p=>B.iso[p].replace('OWID_','')
+const largas=(t,ps,a=0,b=9999)=>ps.flatMap(p=>serie(t,p).filter(([y])=>y>=a&&y<=b).map(([y,v])=>[t.t,NOM[p],cod(p),y,v,t.u,t.f,t.a,`https://ourworldindata.org/grapher/${clave(t)}`]))
+const CAB=['dato','pais','codigo','anio','valor','unidad','fuente','serie_actualizada','enlace'],orden=l=>l.sort((a,b)=>NOM[a].localeCompare(NOM[b],'es'))
+// Imagen con título, leyenda y fuente, siempre en colores claros
+const claro=()=>{const d=document.createElement('i'),m={};d.style.colorScheme='light';d.hidden=true;document.body.append(d);for(const k of ['bg','ink','panel','soft','line','red',...[0,1,2,3,4,5].flatMap(i=>['c'+i,'m'+i])]){d.style.color=`var(--${k})`;m[k]=getComputedStyle(d).color}d.remove();return m}
+function lamina(){const W=1000,{t,vista}=V,c=claro(),S=vista==='graf'?medir():[],lin=(s,n)=>String(s).split(' ').reduce((o,w)=>{(o.at(-1)+' '+w).length>n?o.push(w):o[o.length-1]=(o.at(-1)+' '+w).trim();return o},[''])
+  const tit=lin(vista==='rel'?`${t.t} y ${V.rx.t}`:t.t,48),sub=vista==='graf'?(V.modo==='v'?t.u:`${MODOS[V.modo]}, ${esP(t)?'puntos porcentuales':'%'}`):`${vista==='mapa'?t.u+', ':'Un punto por país, '}${V.am}`,L=vista==='mapa'?leyenda(cortes(t)).concat([['var(--bg)','Sin dato']]):vista==='rel'?V.L.map(l=>[l.c,l.n]):S.map(l=>[l.c,l.n])
+  let y=46,o='';for(const l of tit){o+=`<text x="36" y="${y}" style="font-size:30px;font-weight:700;fill:var(--ink)">${E(l)}</text>`;y+=36}
+  o+=`<text x="36" y="${y-4}" style="font-size:16px">${E(sub)}</text>`;y+=24;let x=36;for(const [k,n] of L){const w=n.length*8+44;if(x+w>W-20){x=36;y+=24}o+=`<rect x="${x}" y="${y-12}" width="18" height="12" fill="${k}"/><text x="${x+25}" y="${y-1}" style="font-size:14px;fill:var(--ink)">${E(n)}</text>`;x+=w}y+=18
+  let H,g;if(vista==='mapa'){const w=W-60;H=w*B.mapa.h/B.mapa.w;g=`<svg x="30" y="${y}" width="${w}" height="${H}" viewBox="0 0 ${B.mapa.w} ${B.mapa.h}">${formas(t,V.am,V.L.map(l=>l.p))}</svg>`}else if(vista==='rel'){H=560;const P=parejas();if(P.length<3)return null;g=`<g transform="translate(20 ${y})">${nube(P,W-40,H).svg}</g>`}else{if(!S.length)return null;H=440;g=`<g transform="translate(20 ${y})">${trazo(S,W-40,H).svg}</g>`}
+  y+=H+28;for(const l of lin(`Fuente: ${t.f}${vista==='rel'?'; '+V.rx.f:''}. Procesado por Our World in Data (CC BY 4.0).`,125)){o+=`<text x="36" y="${y}">${E(l)}</text>`;y+=19}o+=`<text x="36" y="${y}">Buscador de Datos: ${SITIO.replace('https://','')}</text>`;y+=22
+  const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Math.ceil(y)}" viewBox="0 0 ${W} ${Math.ceil(y)}"><style>text{font-family:"Schibsted Grotesk",system-ui,Helvetica,Arial,sans-serif;font-size:14px;fill:var(--soft)}.p{stroke:var(--panel);stroke-width:5;fill:var(--bg)}.yo{stroke:var(--ink);stroke-width:14}</style><rect width="100%" height="100%" fill="var(--panel)"/>${o}${g}</svg>`
+  return{W,H:Math.ceil(y),s:s.replace(/var\(--(\w+)\)/g,(m,k)=>c[k]||m)}}
+async function imagen(ext){const l=lamina();if(!l)return say('No hay datos para la imagen');const b=new Blob([l.s],{type:'image/svg+xml'}),nom=archivo(V.vista==='mapa'?'mapa '+V.am:V.vista==='rel'?V.rx.t:'')+'.'+ext;if(ext==='svg')return guarda(nom,b,'Imagen lista')
+  try{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(l.s);await i.decode();const c=document.createElement('canvas');c.width=l.W*2;c.height=l.H*2;c.getContext('2d').drawImage(i,0,0,c.width,c.height);await guarda(nom,await new Promise((s,n)=>c.toBlob(x=>x?s(x):n(),'image/png')),'Imagen lista')}catch{say('No se pudo crear la imagen')}}
+const copia=(x,ok)=>(navigator.clipboard?.writeText(x)??Promise.reject()).then(()=>say(ok),()=>say('Este navegador no permite copiar'))
+const bib=()=>{const t=V.t,a=String(t.a||'').slice(0,4)||HOYA;return`@misc{${N(t.t).split(' ').filter(w=>!VAC.has(w)).slice(0,3).join('_')}_${a},\n  title = {${t.t.replace(/[{}]/g,'')}},\n  author = {{${t.f.replace(/[{}]/g,'')}}},\n  year = {${a}},\n  note = {Procesado por Our World in Data. Consultado el ${dia(new Date().toLocaleDateString('sv'))}},\n  url = {${enlace(t,V.ps)}}\n}`}
+
+// --- Mi base de datos: varios temas en un solo archivo ---
+const BD={ps:'',a:0,b:0,f:'largo',...store.get('basef',{})}
+const miBase=()=>store.get('base',[]).map(k=>T.find(t=>clave(t)===k)).filter(Boolean),enBase=t=>store.get('base',[]).includes(clave(t))
+const paisesBase=()=>BD.ps==='sel'?(V.ps||[]).filter(p=>p!=='W'):BD.ps?REG[BD.ps].split(' '):Object.keys(B.iso)
+function verBase(){const l=miBase(),n=(V.ps||[]).filter(p=>p!=='W').map(p=>NOM[p]).join(', ');if(BD.ps==='sel'&&!n)BD.ps=''
+  const ps=l.length?new Set(paisesBase()):null,filas=l.reduce((s,t)=>{for(const p in t.d)if(ps.has(p))for(const [y] of serie(t,p))if(y>=(BD.a||0)&&y<=(BD.b||9999))s++;return s},0)
+  $('basec').innerHTML=l.length?`<div class="row">${l.map(t=>`<button data-base="${E(clave(t))}" aria-label="Quitar ${E(t.t)}">${E(t.t)} ×</button>`).join('')}<button class="link" data-ac="vaciar">Quitar todos</button></div><div class="cont"><label>Países <select id="bp">${opcion('','Todos',BD.ps)}${n?opcion('sel','Solo '+n,BD.ps):''}${Object.keys(REG).map(r=>opcion(r,r,BD.ps)).join('')}</select></label>${[['ba','Desde',BD.a],['bb','Hasta',BD.b]].map(([i,e,v])=>`<label>${e} <select id="${i}">${opcion(0,i==='ba'?'el primer año':'el último año',v)}${[...Array(HOYA-1959).keys()].map(k=>opcion(HOYA-k,HOYA-k,v)).join('')}</select></label>`).join('')}<label>Formato <select id="bf">${opcion('largo','Una fila por dato, con su fuente',BD.f)}${opcion('ancho','Una columna por tema',BD.f)}</select></label></div><div class="row"><button class="go" data-ac="base" style="min-height:48px">Descargar CSV</button>${BD.f==='ancho'?'<button data-ac="fuentes">Descargar lista de fuentes</button>':''}<span class="soft">${l.length} ${l.length===1?'tema':'temas'}, ${num(filas)} datos</span></div>`:'<p>Pulsa «Agregar a mi base» en un dato, o el botón + en la lista de temas. Sirve para Excel, R, Python o cualquier proyecto.</p>'
+  for(const b of document.querySelectorAll('#temas [data-base]')){const s=enBase(T.find(t=>clave(t)===b.dataset.base));b.setAttribute('aria-pressed',s);b.textContent=s?'✓':'+'}}
+function bajaBase(){const l=miBase(),ps=orden(paisesBase().filter(p=>NOM[p])),a=BD.a||0,b=BD.b||9999
+  if(BD.f==='largo'){const f=l.flatMap(t=>largas(t,ps,a,b));return f.length?guarda('mi-base-de-datos.csv',csvDe(CAB,f),`${num(f.length)} filas listas`):say('No hay datos con esos filtros')}
+  const f=[];for(const p of ps){const ys=new Set();for(const t of l)for(const [y] of serie(t,p))if(y>=a&&y<=b)ys.add(y);for(const y of [...ys].sort((a,b)=>a-b))f.push([NOM[p],cod(p),y,...l.map(t=>valor(t,p,y)??'')])}
+  return f.length?guarda('mi-base-de-datos.csv',csvDe(['pais','codigo','anio',...l.map(t=>t.t+(t.u?` (${t.u})`:''))],f),`${num(f.length)} filas listas`):say('No hay datos con esos filtros')}
+const ACC={enviar:()=>navigator.share({title:V.t.t,url:liga()}).catch(()=>{}),liga:()=>copia(liga(),'Enlace copiado'),insertar:()=>copia(`<iframe src="${E(liga()+'&embed=1')}" title="${E(V.t.t)}" width="100%" height="720" style="border:0" loading="lazy"></iframe>`,'Código copiado. Pégalo en el HTML de tu página'),
+  todo:()=>{const f=largas(V.t,orden(Object.keys(V.t.d)));guarda(archivo('todos los paises')+'.csv',csvDe(CAB,f),`${num(f.length)} filas listas`)},png:()=>imagen('png'),svg:()=>imagen('svg'),bib:()=>copia(bib(),'BibTeX copiado'),perfil:()=>perfil(PF,true),base:bajaBase,
+  fuentes:()=>guarda('mi-base-de-datos-fuentes.csv',csvDe(['dato','unidad','fuente','cita','serie_actualizada','enlace'],miBase().map(t=>[t.t,t.u,t.f,t.c,t.a,`https://ourworldindata.org/grapher/${clave(t)}`])),'Fuentes listas'),vaciar:()=>{store.set('base',[]);V.t?verTema():verBase()}}
 const huella=()=>V.L.map(l=>[l.n,...l.d.at(-1)])
 function verSeg(){const s=store.get('seg2',[]);$('seg').innerHTML=s.map((x,i)=>`<article><h3><button class="link" style="padding:0" data-seg="${i}">${E(x.t)}</button></h3>${x.h.map(([n,y,v])=>`<p>${E(n)}: <b>${big(v)}</b> (${E(y)})</p>`).join('')}${(x.c||[]).map(c=>`<p class="ok">${E(c)}</p>`).join('')}<button class="link" style="padding:0" data-quitar="${i}">Dejar de seguir</button></article>`).join('')||'<p>Busca un dato y pulsa «Seguir». Al volver, la app te dice si la fuente lo cambió.</p>'}
 async function revisar(){const s=store.get('seg2',[]);for(const x of s){const t=T.find(t=>t.s===x.s&&(x.r==null||t.q===x.r));if(!t)continue;try{const d=leer(await pedir(urlCsv(t,x.p),true),t.h)
@@ -221,25 +385,40 @@ async function revisar(){const s=store.get('seg2',[]);for(const x of s){const t=
 
 $('ej').innerHTML=['población México','inflación Argentina Chile','homicidios América Latina','esperanza de vida Japón','países con más café','España'].map(x=>`<button data-ej="${x}">${x}</button>`).join('')
 $('f').onsubmit=e=>{e.preventDefault();buscar($('q').value);$('q').blur()}
-$('navt').onclick=()=>$('cat').scrollIntoView();$('navs').onclick=()=>$('segs').scrollIntoView();$('navp').onclick=()=>$('pro').scrollIntoView()
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset
+$('navt').onclick=()=>$('cat').scrollIntoView();$('navb').onclick=()=>$('base').scrollIntoView();$('navs').onclick=()=>$('segs').scrollIntoView();$('navp').onclick=()=>$('pro').scrollIntoView()
+document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.menu[open]'))if(!m.contains(e.target)||e.target.closest('.menu>div button,.menu>div a'))m.open=false
+  const b=e.target.closest('button,#m [data-pais]');if(!b)return;const d=b.dataset
   if(d.ej){buscar(d.ej);scrollTo(0,0)}
-  else if(d.tema){const o=T[+d.tema],r=entender(Q);mostrar(o,V.t&&V.ps.length?V.ps:r.ps,{otros:r.temas.filter(x=>x!==o).slice(0,6),anio:r.anio});$('out').scrollIntoView()}
+  else if(d.tema){const o=T[+d.tema],r=entender(Q);mostrar(o,V.t&&V.ps.length?V.ps:r.ps.length?r.ps:PF,{vista:V.vista||'graf',otros:r.temas.filter(x=>x!==o).slice(0,6),anio:r.anio});$('out').scrollIntoView()}
   else if(d.pais){const p=d.pais;V.ps=V.ps.includes(p)?V.ps.filter(x=>x!==p):[...V.ps.filter(x=>x!=='W'),p].slice(-6);if(!V.ps.length&&V.t.d.W)V.ps=['W'];cambiaPais()}
+  else if(d.vista){V.vista=d.vista;verTema();document.querySelector(`[data-vista=${d.vista}]`)?.focus({preventScroll:true})}
+  else if(d.ac)ACC[d.ac]()
+  else if(d.base){const s=store.get('base',[]),y=s.includes(d.base);say(store.set('base',y?s.filter(x=>x!==d.base):[...s,d.base])?(y?'Quitado de tu base':'Agregado a «Mi base de datos»'):'Este navegador no permite guardar');V.t?verTema():verBase()}
+  else if(b.id==='play'){if(V.reloj){clearInterval(V.reloj);V.reloj=0;b.textContent='Reproducir';return}
+    let i=V.ys.indexOf(V.am);if(i>=V.ys.length-1)i=-1;b.textContent='Pausar';const paso=()=>{if(++i>=V.ys.length||!$('am')){clearInterval(V.reloj);V.reloj=0;if($('play'))$('play').textContent='Reproducir';return}ponAnio(i)};paso();V.reloj=setInterval(paso,V.ys.length>40?250:500)}
   else if(d.owid)abrirOwid(V1[+d.owid],b);else if(d.db)abrirDb(V2[+d.db],b)
   else if(d.seg){const x=store.get('seg2',[])[+d.seg],t=T.find(t=>t.s===x.s&&(x.r==null||t.q===x.r));if(t){Q=x.q;$('q').value=Q;mostrar(t,x.p);$('vivo').innerHTML='';scrollTo(0,0)}}
   else if(d.quitar){const s=store.get('seg2',[]);s.splice(+d.quitar,1);store.set('seg2',s);verSeg()}
   else if(b.id==='gira'){V.asc=!V.asc;verTema()}
   else if(b.id==='csv'||b.id==='json')exportar(b.id)
-  else if(b.id==='cita')navigator.clipboard?.writeText(`${V.t.c} ${enlace(V.t,V.ps)}`).then(()=>say('Cita copiada'),()=>say('No se pudo copiar'))
+  else if(b.id==='cita')copia(`${V.t.c} ${enlace(V.t,V.ps)}`,'Cita copiada')
   else if(b.id==='seguir'){if(!V.L.length||V.t.vivo)return say('Solo se pueden seguir los temas principales');const clave=V.t.s+'?'+V.t.q+'|'+V.L.map(l=>l.p).join(),s=store.get('seg2',[]).filter(x=>x.k!==clave);s.unshift({k:clave,q:V.t.t+' '+V.L.map(l=>l.n).join(' '),s:V.t.s,r:V.t.q,t:V.t.t,p:V.L.map(l=>l.p),h:huella(),c:[]});say(store.set('seg2',s)?'Guardado en «Búsquedas que sigues»':'Este navegador no permite guardar');verSeg()}})
-document.addEventListener('change',e=>{if(e.target.id==='mas'&&e.target.value){const p=e.target.value;V.ps=[...V.ps.filter(x=>x!=='W'||V.ps.length>1),p].slice(-6);cambiaPais()}})
-const ro=new ResizeObserver(()=>grafica());ro.observe($('out'))
-const deHash=()=>{const m=/^#q=(.+)/.exec(location.hash);try{return m&&decodeURIComponent(m[1])}catch{return null}}
-addEventListener('hashchange',()=>{const q=deHash();if(q&&q!==Q)buscar(q)})
+const ponAnio=i=>{V.am=V.ys[i];$('am').value=i;$('am').setAttribute('aria-valuetext',V.am);$('amv').textContent=V.am;V.vista==='tabla'?tablaNueva():dibujar();marca()}
+const tablaNueva=()=>{const d=document.createElement('div');d.innerHTML=vTabla();$('tabla').innerHTML=d.querySelector('#tabla').innerHTML;document.querySelector('.cont .soft').textContent=d.querySelector('.cont .soft').textContent}
+document.addEventListener('input',e=>{if(e.target.id==='am'){clearInterval(V.reloj);V.reloj=0;$('play').textContent='Reproducir';ponAnio(+e.target.value)}})
+document.addEventListener('change',e=>{const {id,value:v}=e.target
+  if(id==='mas'&&v){V.ps=[...V.ps.filter(x=>x!=='W'||V.ps.length>1),v].slice(-6);cambiaPais()}
+  else if(id==='modo'){V.modo=v;verTema()}
+  else if(id==='desde'||id==='hasta'){V[id]=+v;if(V.desde&&V.hasta&&V.desde>=V.hasta)V[id==='desde'?'hasta':'desde']=0;verTema()}
+  else if(id==='x'||id==='reg'){V[id]=v;verTema()}
+  else if(id==='fa'||id==='fl'){FIL={a:+$('fa').value,l:$('fl').checked};const t=turno,pon=(i,h)=>{if(t===turno&&$(i))$(i).innerHTML=h};academia(pon).forEach((p,i)=>p.catch(x=>pon(['v3','v4'][i],falla(x))))}
+  else if(/^b[pabf]$/.test(id)){BD[{bp:'ps',ba:'a',bb:'b',bf:'f'}[id]]=id==='ba'||id==='bb'?+v:v;store.set('basef',BD);verBase()}})
+const ro=new ResizeObserver(()=>{if(V.vista!=='mapa')dibujar()});ro.observe($('out'))
+const deHash=()=>{try{return Object.fromEntries(new URLSearchParams(location.hash.slice(1)))}catch{return{}}}
+addEventListener('hashchange',()=>abrir(deHash()))
 $('sug').innerHTML=T.map(t=>`<option value="${E(t.t)}">`).join('')
-{const g={};T.forEach((t,i)=>(g[t.g]??=[]).push([t,i]));$('temas').innerHTML=Object.entries(g).map(([n,l])=>`<div><h3>${E(n)}</h3>${l.map(([t,i])=>`<button class="link" data-tema="${i}">${E(t.t)}</button>`).join('')}</div>`).join('')}
-$('pie').textContent=`${T.length} temas de ${Object.keys(B.iso).length-1} países y territorios incluidos en la app, copia del ${dia(B.fecha)}. Datos procesados por Our World in Data (CC BY 4.0); cada fuente original conserva su propia licencia. Tener fuente permite comprobar un dato, no garantiza que sea perfecto.`
+{const g={};T.forEach((t,i)=>(g[t.g]??=[]).push([t,i]));$('temas').innerHTML=Object.entries(g).map(([n,l])=>`<div><h3>${E(n)}</h3>${l.map(([t,i])=>`<div class="mas" style="margin:0"><button class="link" data-tema="${i}">${E(t.t)}</button><button data-base="${E(clave(t))}" aria-label="${E('Mi base: '+t.t)}" title="Agregar a mi base">+</button></div>`).join('')}</div>`).join('')}
+$('pie').textContent=`${T.length} temas de ${Object.keys(B.iso).length-1} países y territorios incluidos en la app, copia del ${dia(B.fecha)}. Datos procesados por Our World in Data (CC BY 4.0); cada fuente original conserva su propia licencia. Mapa: Natural Earth. Tener fuente permite comprobar un dato, no garantiza que sea perfecto.`
 if(location.hash==='#prueba')self.entender=entender
-verSeg();buscar(deHash()||'población México');revisar()
+verSeg();abrir(deHash());verBase();if(!EMB)revisar()
 }</script></body></html>
